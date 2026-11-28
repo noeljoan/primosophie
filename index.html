@@ -49,62 +49,138 @@ tr:hover td{background:var(--hi)}
 <header>
 <h1>🔢 Primosophie</h1>
 <div class="ctl">
-<select id="sys" aria-label="Buchstabenwerte"></select>
-<label><input type="checkbox" id="ae" checked> Umlaute auflösen</label>
-<label class="m">Eigene Liste: <input type="file" id="lf" accept=".txt,.csv"></label>
+<select id="lg" data-a="lgl"><option value="de">Deutsch</option><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option></select>
+<select id="sys" data-a="sysl"></select>
+<label><input type="checkbox" id="ae" checked> <span data-i="ae"></span></label>
+<label class="m"><span data-i="own"></span> <input type="file" id="lf" accept=".txt,.csv"></label>
 <span id="cl" class="m"></span>
-<button id="th" title="Hell/Dunkel wechseln">◐</button>
+<button id="th" data-ti="theme">◐</button>
 </div>
 </header>
 <nav id="nav"></nav>
 
 <section class="tab" id="t0">
-<div class="row"><label>Wort oder Name<input type="text" id="w"></label><button class="go" onclick="wort()">Berechnen</button></div>
+<div class="row"><label><span data-i="wordname"></span><input type="text" id="w"></label><button class="go" onclick="wort()" data-i="calc"></button></div>
 <div class="card" id="wo"></div>
 </section>
 
 <section class="tab" id="t1">
-<div class="row"><label>Zahl<input type="number" id="zn" value="999"></label><label>Toleranz ±<input type="number" id="zt" value="0" min="0" max="50"></label><button class="go" onclick="zahl()">Wörter suchen</button></div>
+<div class="row"><label><span data-i="num"></span><input type="number" id="zn" value="999"></label><label><span data-i="tol"></span><input type="number" id="zt" value="0" min="0" max="50"></label><button class="go" onclick="zahl()" data-i="findw"></button></div>
 <p id="zi" class="m"></p><div class="tb" id="zv"></div>
 </section>
 
 <section class="tab" id="t2">
-<div class="row"><label>Zielsumme<input type="number" id="nz" value="211"></label><label>Toleranz ±<input type="number" id="nt" value="0" min="0" max="50"></label>
-<label>Nachname (Summe gilt dann für Vor- und Nachname)<input type="text" id="nn"></label><label>Beginnt mit<input type="text" id="na" maxlength="1" style="width:3em"></label>
-<label>Geschlecht<select id="ng"><option value="a">alle</option><option value="w">weiblich</option><option value="m">männlich</option></select></label><button class="go" onclick="namen()">Namen suchen</button></div>
-<div class="card"><h3>KI-Vorschläge</h3>
-<div class="row"><label>Wunsch<input type="text" id="kw" placeholder="z. B. französische Mädchennamen mit der Bedeutung Stärke" style="min-width:24em"></label><label>Zusatz<input type="text" id="kz"></label></div>
-<div class="row"><label>Anbieter<select id="kp"></select></label><label>Modell<select id="km"></select></label><label id="kel" style="display:none">Eigene Modell-ID<input type="text" id="kme" autocomplete="off"></label><button onclick="kmod()">Modelle laden</button><label>API-Schlüssel<input type="password" id="kk" autocomplete="new-password"></label><label>Runden<input type="number" id="kr" value="4" min="1" max="8"></label></div>
-<div class="row"><label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="ks"> Schlüssel in diesem Browser speichern (unverschlüsselt)</label><button class="go" id="kgo" onclick="kstart()">Mit KI suchen</button><button id="kx" onclick="kab&&kab.abort()" disabled>Abbrechen</button></div>
+<div class="row"><label><span data-i="target"></span><input type="number" id="nz" value="211"></label><label><span data-i="tol"></span><input type="number" id="nt" value="0" min="0" max="50"></label>
+<label><span data-i="surname"></span><input type="text" id="nn"></label><label><span data-i="startsw"></span><input type="text" id="na" maxlength="1" style="width:3em"></label>
+<label><span data-i="gender"></span><select id="ng"><option value="a" data-i="gall"></option><option value="w" data-i="gf"></option><option value="m" data-i="gm"></option></select></label><button class="go" onclick="namen()" data-i="findn"></button></div>
+<div class="card"><h3 data-i="aih"></h3>
+<div class="row"><label><span data-i="wish"></span><input type="text" id="kw" data-p="wishph" style="min-width:24em"></label><label><span data-i="extra"></span><input type="text" id="kz"></label></div>
+<div class="row"><label><span data-i="prov"></span><select id="kp"></select></label><label><span data-i="model"></span><select id="km"></select></label><label id="kel" style="display:none"><span data-i="ownmodelid"></span><input type="text" id="kme" autocomplete="off"></label><button onclick="kmod()" data-i="loadm"></button><label><span data-i="key"></span><input type="password" id="kk" autocomplete="new-password"></label><label><span data-i="rounds"></span><input type="number" id="kr" value="4" min="1" max="8"></label></div>
+<div class="row"><label style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="ks"> <span data-i="savekey"></span></label><button class="go" id="kgo" onclick="kstart()" data-i="aigo"></button><button id="kx" onclick="kab&&kab.abort()" disabled data-i="cancel"></button></div>
 <progress id="kpr" value="0" max="4" style="width:100%"></progress><p id="kst" class="m"></p></div>
 <p id="ns" class="m"></p><div class="tb" id="nv"></div>
 </section>
 
 <section class="tab" id="t3">
-<p class="m">Ein Wort oder Name pro Zeile, auch mit ; oder , getrennt.</p>
+<p class="m" data-i="listhint"></p>
 <textarea id="lt"></textarea>
-<div class="row" style="margin-top:8px"><label>Zielsumme (optional)<input type="number" id="lz"></label><button class="go" onclick="liste()">Prüfen</button></div>
+<div class="row" style="margin-top:8px"><label><span data-i="targetopt"></span><input type="number" id="lz"></label><button class="go" onclick="liste()" data-i="check"></button></div>
 <p id="ls" class="m"></p><div class="tb" id="lv"></div>
 </section>
 
 <section class="tab" id="t4">
-<div class="row"><label>Wort A<input type="text" id="va"></label><label>Wort B<input type="text" id="vb"></label><button class="go" onclick="vgl()">Vergleichen</button></div>
+<div class="row"><label><span data-i="worda"></span><input type="text" id="va"></label><label><span data-i="wordb"></span><input type="text" id="vb"></label><button class="go" onclick="vgl()" data-i="cmp"></button></div>
 <div class="card" id="vo"></div>
 </section>
 
 <section class="tab" id="t5">
-<p class="m">Mit ★ markierte Einträge, gespeichert in diesem Browser.</p><div class="tb" id="fv"></div>
+<p class="m" data-i="favhint"></p><div class="tb" id="fv"></div>
 </section>
 <footer class="m" style="margin-top:28px;font-size:.85rem">© 2026 Noel Joan</footer>
 </main>
 <script>
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(_){return d}},sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}};
-const SYS={"Primosophie (A=1, dann Primzahlen)":[1,2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97],"Einfach (A=1 … Z=26)":[...Array(26).keys()].map(i=>i+1),"Pythagoreisch (1–9)":[...Array(26).keys()].map(i=>i%9+1)};
-let T=SYS[Object.keys(SYS)[0]],custom=[];
-const W="Liebe Weisheit Gott Licht Wahrheit Frieden Hoffnung Glaube Freiheit Gerechtigkeit Schönheit Wissen Leben Tod Seele Geist Herz Himmel Erde Wasser Feuer Luft Sonne Mond Stern Zeit Raum Wahnsinn Zufall Schicksal Gnade Mut Stärke Vernunft Gewissen Freude Trauer Angst Hass Neid Stolz Demut Glück Segen Wunder Traum Wille Kraft Natur Mensch Kind Mutter Vater Bruder Schwester Freund Feind Teufel Engel Paradies Hölle Himmelreich Ewigkeit Unendlichkeit amour sagesse dieu bien mal lucifer lumière vérité paix espoir foi liberté justice beauté savoir vie mort âme esprit coeur ciel terre eau feu air soleil lune étoile temps espace hasard destin grâce courage force raison conscience joie tristesse peur haine orgueil bonheur miracle rêve volonté nature homme enfant mère père frère soeur ami ennemi diable ange paradis enfer éternité love wisdom god light truth peace hope faith freedom justice beauty knowledge life death soul spirit heart heaven earth water fire air sun moon star time space chance fate grace strength reason joy sorrow fear hate pride happiness dream will man child mother father brother sister friend enemy devil angel paradise hell eternity infinity".split(" ");
-const NW="Anna Emma Mia Hannah Sophia Emilia Lena Lea Marie Johanna Clara Laura Lisa Julia Sarah Katharina Charlotte Mathilda Luisa Amelie Paula Greta Helena Isabella Elisa Nora Alina Mara Selina Valentina Victoria Alexandra Carolin Franziska Magdalena Theresa Barbara Elisabeth Ingrid Monika Sabine Petra Claudia Christina Eva Ida Ella Frieda Leonie Marlene Mila Nele Pia Ronja Sina Tamara Vera Xenia Yvonne Zoe Bianca Celina Diana Elena Fiona Gabriele Henrike Irina Jasmin Karolina Lilly Melanie Nadine Olivia Rebecca Stefanie Tanja Ulrike Verena Wilma Josephine Annika Britta Dorothea Eleonora Felicitas Giulia Isabelle Juliane Kristina Lucia Natalie Patricia Romy Sandra Svenja Sophie Camille Chloé Léa Manon Inès Juliette Louise Alice Margaux Carmen Rosa Lucía Sofía Valeria Camila Isabel Gabriela Daniela".split(" ");
-const NM="Noah Ben Leon Paul Finn Elias Jonas Luis Felix Maximilian Lukas Henry Theo Anton Emil Oskar Moritz Julian David Alexander Daniel Tobias Michael Thomas Stefan Andreas Markus Christian Martin Peter Jürgen Klaus Wolfgang Matthias Sebastian Florian Johannes Jakob Niklas Philipp Samuel Simon Tim Eliot Adrian Benedikt Carlos Dominik Eric Fabian Georg Hannes Ivan Jan Kilian Lennart Marco Nico Otto Raphael Silas Tom Urs Viktor Walter Xaver Yannick Zacharias Armin Bruno Cedric Dennis Erik Friedrich Gregor Hugo Ingo Joachim Konrad Ludwig Manuel Norbert Patrick Rainer Sven Timo Uwe Vincent Willi Noel Joan Pierre Jean Louis Antoine Mateo Diego Santiago Alejandro Lucas Gabriel Arthur Jules Nathan Raphaël Étienne Mathieu Georges Javier Miguel Pablo Sergio Fernando Rafael Andrés".split(" ");
+
+// ---- Übersetzungen: DE, EN, FR, ES (Platzhalter {0}, {1} … werden von tr() ersetzt)
+const L={
+de:{sysl:"Buchstabenwerte",sys_p:"Primosophie (A=1, dann Primzahlen)",sys_e:"Einfach (A=1 … Z=26)",sys_y:"Pythagoreisch (1–9)",ae:"Umlaute auflösen",own:"Eigene Liste:",ownN:"Eigene Einträge: {0}",theme:"Hell/Dunkel wechseln",lgl:"Sprache",
+tab0:"Wort berechnen",tab1:"Zahl → Wörter",tab2:"Namen vorschlagen",tab3:"Liste prüfen",tab4:"Vergleich",tab5:"Favoriten",
+wordname:"Wort oder Name",calc:"Berechnen",num:"Zahl",tol:"Toleranz ±",findw:"Wörter suchen",target:"Zielsumme",surname:"Nachname (Summe gilt dann für Vor- und Nachname)",startsw:"Beginnt mit",gender:"Geschlecht",gall:"alle",gf:"weiblich",gm:"männlich",findn:"Namen suchen",
+aih:"KI-Vorschläge",wish:"Wunsch",wishph:"z. B. französische Mädchennamen mit der Bedeutung Stärke",extra:"Zusatz",prov:"Anbieter",model:"Modell",ownmodelid:"Eigene Modell-ID",ownmodel:"Eigenes Modell …",loadm:"Modelle laden",key:"API-Schlüssel",rounds:"Runden",savekey:"Schlüssel in diesem Browser speichern (unverschlüsselt)",aigo:"Mit KI suchen",cancel:"Abbrechen",
+listhint:"Ein Wort oder Name pro Zeile, auch mit ; oder , getrennt.",targetopt:"Zielsumme (optional)",check:"Prüfen",worda:"Wort A",wordb:"Wort B",cmp:"Vergleichen",favhint:"Mit ★ markierte Einträge, gespeichert in diesem Browser.",
+nohits:"Keine Treffer. Toleranz erhöhen oder eine eigene Liste laden.",copy:"Kopieren",entries:"Einträge: {0}",copied:"kopiert",
+c_name:"Name",c_sum:"Summe",c_fac:"Primfaktoren",c_entry:"Eintrag",c_dev:"Abweichung",c_mean:"Bedeutung",c_devt:"Abw. vom Ziel",c_isp:"Primzahl?",c_qs:"Quersumme",yes:"ja",no:"nein",
+enterword:"Bitte ein Wort oder einen Namen eingeben.",value:"Wert",prime_l:"Primzahl",notprime_l:"keine Primzahl",singlew:"Einzelne Wörter",samew:"Wörter mit gleichem Wert",none_in_list:"keine in der Liste",enterint:"Bitte eine ganze Zahl eingeben.",numinfo:"{0}: {1}; Primfaktoren {2}; Quersumme {3}",hitsfor:"Treffer für {1}: {0}",listdone:"Berechnete Einträge: {0}",listskip:", ohne Buchstaben übersprungen: {0}",
+twowords:"Bitte zwei Wörter eingeben.",equal:"Gleicher Wert: die Wörter sind primosophisch äquivalent.",diffsum:"Differenz {0}, Summe {1}",gcd:"Größter gemeinsamer Teiler: {0} ({1})",nogcd:"Keine gemeinsamen Primfaktoren.",commonf:"Gemeinsame Primfaktoren: {0}",
+kai_target:"Bitte eine ganze Zahl als Zielsumme eingeben.",kai_small:"Die Zielsumme ist kleiner als der Wert des Nachnamens.",kai_need:"Bitte API-Schlüssel und Modell angeben.",kai_wait:"Runde {0}/{1}: warte auf die KI ({2}) …",kai_switch:"{0} nicht nutzbar ({1}) – wechsle zu {2} …",kai_nolist:"keine brauchbare Liste",kai_done:"KI-Treffer: {0} (Summen vom Programm geprüft)",kai_abort:"Abgebrochen – Treffer aus den fertigen Runden: {0}",
+kai_cors:" – keine Verbindung oder vom Browser blockiert (CORS). Bei Ollama den Dienst mit OLLAMA_ORIGINS=* starten.",kai_cors2:" – keine Verbindung oder vom Browser blockiert (CORS).",apierr:"API-Fehler",unknown:"unbekannt",loadingm:"Lade Modellliste …",nomodels:"Keine Modelle gefunden",nmodels:"Modelle geladen: {0}",
+ksys:"Du bist ein präziser Assistent für die Suche nach Vornamen. Antworte ausschließlich mit einem JSON-Array.",
+p1:"Jeder Buchstabe hat einen festen Zahlenwert ({0}): {1}.",p2:"Der Wert eines Namens ist die Summe seiner Buchstabenwerte.",p3:"Gesucht werden Vornamen. Wunsch: {0}.",p3none:"keine besonderen Vorgaben",
+p4:"Der Nachname „{0}“ hat den Wert {1}. Die Gesamtsumme soll {2}{3} sein, der Vorname allein also {4}{3}.",p4b:"Der Vorname soll den Wert {0}{1} haben.",ptol:" (Toleranz ±{0})",p5:"Der Name soll mit „{0}“ beginnen.",
+p6:"Bisherige Versuche mit der vom Programm exakt berechneten Vornamenssumme (nicht wiederholen, aber daraus lernen: ähnliche Namen mit einem Buchstaben mehr oder weniger können die Zielsumme treffen):",p7:"Zusätzliche Vorgabe des Nutzers: {0}",
+p8:'Nenne {0} neue, real existierende Vornamen als JSON-Array: [{"name": "...", "bedeutung": "sehr kurz"}]. Rechne die Summe möglichst selbst nach; das Programm prüft sie noch einmal.'},
+
+en:{sysl:"Letter values",sys_p:"Primosophie (A=1, then primes)",sys_e:"Simple (A=1 … Z=26)",sys_y:"Pythagorean (1–9)",ae:"Expand umlauts (ä → ae)",own:"Own list:",ownN:"Custom entries: {0}",theme:"Toggle light/dark",lgl:"Language",
+tab0:"Calculate word",tab1:"Number → words",tab2:"Suggest names",tab3:"Check list",tab4:"Compare",tab5:"Favorites",
+wordname:"Word or name",calc:"Calculate",num:"Number",tol:"Tolerance ±",findw:"Find words",target:"Target sum",surname:"Surname (the sum then applies to first name and surname)",startsw:"Starts with",gender:"Gender",gall:"all",gf:"female",gm:"male",findn:"Find names",
+aih:"AI suggestions",wish:"Wish",wishph:"e.g. French girls' names meaning strength",extra:"Extra",prov:"Provider",model:"Model",ownmodelid:"Custom model ID",ownmodel:"Custom model …",loadm:"Load models",key:"API key",rounds:"Rounds",savekey:"Save key in this browser (unencrypted)",aigo:"Search with AI",cancel:"Cancel",
+listhint:"One word or name per line; ; or , also work as separators.",targetopt:"Target sum (optional)",check:"Check",worda:"Word A",wordb:"Word B",cmp:"Compare",favhint:"Entries marked with ★, saved in this browser.",
+nohits:"No matches. Increase the tolerance or load your own list.",copy:"Copy",entries:"Entries: {0}",copied:"copied",
+c_name:"Name",c_sum:"Sum",c_fac:"Prime factors",c_entry:"Entry",c_dev:"Deviation",c_mean:"Meaning",c_devt:"Dev. from target",c_isp:"Prime?",c_qs:"Digit sum",yes:"yes",no:"no",
+enterword:"Please enter a word or a name.",value:"Value",prime_l:"prime number",notprime_l:"not a prime number",singlew:"Individual words",samew:"Words with the same value",none_in_list:"none in the list",enterint:"Please enter a whole number.",numinfo:"{0}: {1}; prime factors {2}; digit sum {3}",hitsfor:"Matches for {1}: {0}",listdone:"Entries calculated: {0}",listskip:", skipped (no letters): {0}",
+twowords:"Please enter two words.",equal:"Same value: the words are primosophically equivalent.",diffsum:"Difference {0}, sum {1}",gcd:"Greatest common divisor: {0} ({1})",nogcd:"No common prime factors.",commonf:"Common prime factors: {0}",
+kai_target:"Please enter a whole number as the target sum.",kai_small:"The target sum is smaller than the value of the surname.",kai_need:"Please enter an API key and a model.",kai_wait:"Round {0}/{1}: waiting for the AI ({2}) …",kai_switch:"{0} unusable ({1}) – switching to {2} …",kai_nolist:"no usable list",kai_done:"AI matches: {0} (sums verified by the program)",kai_abort:"Cancelled – matches from the completed rounds: {0}",
+kai_cors:" – no connection or blocked by the browser (CORS). For Ollama, start the service with OLLAMA_ORIGINS=*.",kai_cors2:" – no connection or blocked by the browser (CORS).",apierr:"API error",unknown:"unknown",loadingm:"Loading model list …",nomodels:"No models found",nmodels:"Models loaded: {0}",
+ksys:"You are a precise assistant for finding first names. Reply only with a JSON array.",
+p1:"Every letter has a fixed numeric value ({0}): {1}.",p2:"The value of a name is the sum of its letter values.",p3:"We are looking for first names. Wish: {0}.",p3none:"no particular requirements",
+p4:"The surname “{0}” has the value {1}. The total sum should be {2}{3}, so the first name alone should be {4}{3}.",p4b:"The first name should have the value {0}{1}.",ptol:" (tolerance ±{0})",p5:"The name should start with “{0}”.",
+p6:"Previous attempts with the first-name sum calculated exactly by the program (do not repeat them, but learn from them: similar names with one letter more or fewer may hit the target sum):",p7:"Additional requirement from the user: {0}",
+p8:'Name {0} new, real first names as a JSON array: [{"name": "...", "meaning": "very short"}]. Calculate the sum yourself if possible; the program will verify it again.'},
+
+fr:{sysl:"Valeurs des lettres",sys_p:"Primosophie (A=1, puis nombres premiers)",sys_e:"Simple (A=1 … Z=26)",sys_y:"Pythagoricien (1–9)",ae:"Décomposer les trémas (ä → ae)",own:"Liste perso :",ownN:"Entrées perso : {0}",theme:"Basculer clair/sombre",lgl:"Langue",
+tab0:"Calculer un mot",tab1:"Nombre → mots",tab2:"Suggérer des prénoms",tab3:"Vérifier une liste",tab4:"Comparer",tab5:"Favoris",
+wordname:"Mot ou nom",calc:"Calculer",num:"Nombre",tol:"Tolérance ±",findw:"Chercher des mots",target:"Somme cible",surname:"Nom de famille (la somme vaut alors pour prénom et nom)",startsw:"Commence par",gender:"Genre",gall:"tous",gf:"féminin",gm:"masculin",findn:"Chercher des prénoms",
+aih:"Suggestions de l'IA",wish:"Souhait",wishph:"p. ex. prénoms féminins français signifiant la force",extra:"Complément",prov:"Fournisseur",model:"Modèle",ownmodelid:"ID de modèle perso",ownmodel:"Modèle perso …",loadm:"Charger les modèles",key:"Clé API",rounds:"Tours",savekey:"Enregistrer la clé dans ce navigateur (non chiffrée)",aigo:"Chercher avec l'IA",cancel:"Annuler",
+listhint:"Un mot ou nom par ligne, séparés aussi par ; ou ,.",targetopt:"Somme cible (facultatif)",check:"Vérifier",worda:"Mot A",wordb:"Mot B",cmp:"Comparer",favhint:"Entrées marquées d'une ★, enregistrées dans ce navigateur.",
+nohits:"Aucun résultat. Augmentez la tolérance ou chargez une liste perso.",copy:"Copier",entries:"Entrées : {0}",copied:"copié",
+c_name:"Nom",c_sum:"Somme",c_fac:"Facteurs premiers",c_entry:"Entrée",c_dev:"Écart",c_mean:"Signification",c_devt:"Écart / cible",c_isp:"Premier ?",c_qs:"Somme des chiffres",yes:"oui",no:"non",
+enterword:"Veuillez saisir un mot ou un nom.",value:"Valeur",prime_l:"nombre premier",notprime_l:"pas un nombre premier",singlew:"Mots individuels",samew:"Mots de même valeur",none_in_list:"aucun dans la liste",enterint:"Veuillez saisir un nombre entier.",numinfo:"{0} : {1} ; facteurs premiers {2} ; somme des chiffres {3}",hitsfor:"Résultats pour {1} : {0}",listdone:"Entrées calculées : {0}",listskip:", ignorées (sans lettres) : {0}",
+twowords:"Veuillez saisir deux mots.",equal:"Même valeur : les mots sont primosophiquement équivalents.",diffsum:"Différence {0}, somme {1}",gcd:"Plus grand commun diviseur : {0} ({1})",nogcd:"Aucun facteur premier commun.",commonf:"Facteurs premiers communs : {0}",
+kai_target:"Veuillez saisir un nombre entier comme somme cible.",kai_small:"La somme cible est inférieure à la valeur du nom de famille.",kai_need:"Veuillez indiquer une clé API et un modèle.",kai_wait:"Tour {0}/{1} : attente de l'IA ({2}) …",kai_switch:"{0} inutilisable ({1}) – passage à {2} …",kai_nolist:"aucune liste exploitable",kai_done:"Résultats de l'IA : {0} (sommes vérifiées par le programme)",kai_abort:"Annulé – résultats des tours terminés : {0}",
+kai_cors:" – pas de connexion ou bloqué par le navigateur (CORS). Pour Ollama, lancez le service avec OLLAMA_ORIGINS=*.",kai_cors2:" – pas de connexion ou bloqué par le navigateur (CORS).",apierr:"Erreur API",unknown:"inconnu",loadingm:"Chargement de la liste des modèles …",nomodels:"Aucun modèle trouvé",nmodels:"Modèles chargés : {0}",
+ksys:"Tu es un assistant précis pour la recherche de prénoms. Réponds uniquement par un tableau JSON.",
+p1:"Chaque lettre a une valeur numérique fixe ({0}) : {1}.",p2:"La valeur d'un nom est la somme des valeurs de ses lettres.",p3:"On cherche des prénoms. Souhait : {0}.",p3none:"aucune exigence particulière",
+p4:"Le nom de famille « {0} » a la valeur {1}. La somme totale doit être {2}{3}, donc le prénom seul {4}{3}.",p4b:"Le prénom doit avoir la valeur {0}{1}.",ptol:" (tolérance ±{0})",p5:"Le nom doit commencer par « {0} ».",
+p6:"Essais précédents avec la somme du prénom calculée exactement par le programme (ne pas les répéter, mais en tirer des enseignements : des prénoms proches avec une lettre de plus ou de moins peuvent atteindre la somme cible) :",p7:"Exigence supplémentaire de l'utilisateur : {0}",
+p8:'Donne {0} nouveaux prénoms réellement existants sous forme de tableau JSON : [{"name": "...", "signification": "très courte"}]. Calcule toi-même la somme si possible ; le programme la vérifiera encore.'},
+
+es:{sysl:"Valores de las letras",sys_p:"Primosophie (A=1, luego números primos)",sys_e:"Simple (A=1 … Z=26)",sys_y:"Pitagórico (1–9)",ae:"Descomponer diéresis (ä → ae)",own:"Lista propia:",ownN:"Entradas propias: {0}",theme:"Cambiar claro/oscuro",lgl:"Idioma",
+tab0:"Calcular palabra",tab1:"Número → palabras",tab2:"Sugerir nombres",tab3:"Revisar lista",tab4:"Comparar",tab5:"Favoritos",
+wordname:"Palabra o nombre",calc:"Calcular",num:"Número",tol:"Tolerancia ±",findw:"Buscar palabras",target:"Suma objetivo",surname:"Apellido (la suma vale entonces para nombre y apellido)",startsw:"Empieza por",gender:"Género",gall:"todos",gf:"femenino",gm:"masculino",findn:"Buscar nombres",
+aih:"Sugerencias de la IA",wish:"Deseo",wishph:"p. ej. nombres femeninos franceses que signifiquen fuerza",extra:"Adicional",prov:"Proveedor",model:"Modelo",ownmodelid:"ID de modelo propio",ownmodel:"Modelo propio …",loadm:"Cargar modelos",key:"Clave API",rounds:"Rondas",savekey:"Guardar la clave en este navegador (sin cifrar)",aigo:"Buscar con IA",cancel:"Cancelar",
+listhint:"Una palabra o nombre por línea, también separados por ; o ,.",targetopt:"Suma objetivo (opcional)",check:"Comprobar",worda:"Palabra A",wordb:"Palabra B",cmp:"Comparar",favhint:"Entradas marcadas con ★, guardadas en este navegador.",
+nohits:"Sin resultados. Aumenta la tolerancia o carga una lista propia.",copy:"Copiar",entries:"Entradas: {0}",copied:"copiado",
+c_name:"Nombre",c_sum:"Suma",c_fac:"Factores primos",c_entry:"Entrada",c_dev:"Desviación",c_mean:"Significado",c_devt:"Desv. del objetivo",c_isp:"¿Primo?",c_qs:"Suma de dígitos",yes:"sí",no:"no",
+enterword:"Introduce una palabra o un nombre.",value:"Valor",prime_l:"número primo",notprime_l:"no es un número primo",singlew:"Palabras sueltas",samew:"Palabras con el mismo valor",none_in_list:"ninguna en la lista",enterint:"Introduce un número entero.",numinfo:"{0}: {1}; factores primos {2}; suma de dígitos {3}",hitsfor:"Resultados para {1}: {0}",listdone:"Entradas calculadas: {0}",listskip:", omitidas (sin letras): {0}",
+twowords:"Introduce dos palabras.",equal:"Mismo valor: las palabras son primosóficamente equivalentes.",diffsum:"Diferencia {0}, suma {1}",gcd:"Máximo común divisor: {0} ({1})",nogcd:"Sin factores primos comunes.",commonf:"Factores primos comunes: {0}",
+kai_target:"Introduce un número entero como suma objetivo.",kai_small:"La suma objetivo es menor que el valor del apellido.",kai_need:"Indica una clave API y un modelo.",kai_wait:"Ronda {0}/{1}: esperando a la IA ({2}) …",kai_switch:"{0} no utilizable ({1}) – cambiando a {2} …",kai_nolist:"ninguna lista utilizable",kai_done:"Resultados de la IA: {0} (sumas verificadas por el programa)",kai_abort:"Cancelado – resultados de las rondas completadas: {0}",
+kai_cors:" – sin conexión o bloqueado por el navegador (CORS). Con Ollama, inicia el servicio con OLLAMA_ORIGINS=*.",kai_cors2:" – sin conexión o bloqueado por el navegador (CORS).",apierr:"Error de API",unknown:"desconocido",loadingm:"Cargando lista de modelos …",nomodels:"No se encontraron modelos",nmodels:"Modelos cargados: {0}",
+ksys:"Eres un asistente preciso para buscar nombres de pila. Responde únicamente con un array JSON.",
+p1:"Cada letra tiene un valor numérico fijo ({0}): {1}.",p2:"El valor de un nombre es la suma de los valores de sus letras.",p3:"Se buscan nombres de pila. Deseo: {0}.",p3none:"sin requisitos especiales",
+p4:"El apellido «{0}» tiene el valor {1}. La suma total debe ser {2}{3}, por tanto el nombre solo {4}{3}.",p4b:"El nombre debe tener el valor {0}{1}.",ptol:" (tolerancia ±{0})",p5:"El nombre debe empezar por «{0}».",
+p6:"Intentos anteriores con la suma del nombre calculada exactamente por el programa (no los repitas, pero aprende de ellos: nombres parecidos con una letra más o menos pueden alcanzar la suma objetivo):",p7:"Requisito adicional del usuario: {0}",
+p8:'Indica {0} nombres de pila nuevos y realmente existentes como array JSON: [{"name": "...", "significado": "muy breve"}]. Calcula tú mismo la suma si es posible; el programa la verificará de nuevo.'}
+};
+const pr=ld("pp-pref",{});
+let lang=L[pr.lg]?pr.lg:(L[(navigator.language||"").slice(0,2).toLowerCase()]?(navigator.language||"").slice(0,2).toLowerCase():"de");
+const tr=(k,...a)=>(L[lang][k]??L.de[k]??k).replace(/\{(\d+)\}/g,(_,i)=>a[i]),cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
+
+const SYS={p:[1,2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97],e:[...Array(26).keys()].map(i=>i+1),y:[...Array(26).keys()].map(i=>i%9+1)};
+let sysK="p",T=SYS.p,custom=[],curTab=0;
+const W="Liebe Weisheit Gott Licht Wahrheit Frieden Hoffnung Glaube Freiheit Gerechtigkeit Schönheit Wissen Leben Tod Seele Geist Herz Himmel Erde Wasser Feuer Luft Sonne Mond Stern Zeit Raum Wahnsinn Zufall Schicksal Gnade Mut Stärke Vernunft Gewissen Freude Trauer Angst Hass Neid Stolz Demut Glück Segen Wunder Traum Wille Kraft Natur Mensch Kind Mutter Vater Bruder Schwester Freund Feind Teufel Engel Paradies Hölle Himmelreich Ewigkeit Unendlichkeit amour sagesse dieu bien mal lucifer lumière vérité paix espoir foi liberté justice beauté savoir vie mort âme esprit coeur ciel terre eau feu air soleil lune étoile temps espace hasard destin grâce courage force raison conscience joie tristesse peur haine orgueil bonheur miracle rêve volonté nature homme enfant mère père frère soeur ami ennemi diable ange paradis enfer éternité love wisdom god light truth peace hope faith freedom justice beauty knowledge life death soul spirit heart heaven earth water fire air sun moon star time space chance fate grace strength reason joy sorrow fear hate pride happiness dream will man child mother father brother sister friend enemy devil angel paradise hell eternity infinity amor sabiduría dios luz verdad paz esperanza fe libertad belleza vida muerte alma espíritu corazón cielo tierra agua fuego aire sol luna estrella tiempo espacio azar destino gracia valor fuerza razón conciencia alegría tristeza miedo odio orgullo felicidad milagro sueño voluntad naturaleza hombre niño madre padre hermano hermana amigo enemigo diablo ángel paraíso infierno eternidad".split(" ");
+const NW="Anna Emma Mia Hannah Sophia Emilia Lena Lea Marie Johanna Clara Laura Lisa Julia Sarah Katharina Charlotte Mathilda Luisa Amelie Paula Greta Helena Isabella Elisa Nora Alina Mara Selina Valentina Victoria Alexandra Carolin Franziska Magdalena Theresa Barbara Elisabeth Ingrid Monika Sabine Petra Claudia Christina Eva Ida Ella Frieda Leonie Marlene Mila Nele Pia Ronja Sina Tamara Vera Xenia Yvonne Zoe Bianca Celina Diana Elena Fiona Gabriele Henrike Irina Jasmin Karolina Lilly Melanie Nadine Olivia Rebecca Stefanie Tanja Ulrike Verena Wilma Josephine Annika Britta Dorothea Eleonora Felicitas Giulia Isabelle Juliane Kristina Lucia Natalie Patricia Romy Sandra Svenja Sophie Camille Chloé Léa Manon Inès Juliette Louise Alice Margaux Carmen Rosa Lucía Sofía Valeria Camila Isabel Gabriela Daniela Alba Beatriz Dolores Esperanza Guadalupe Jimena Lourdes Mercedes Pilar Rocío Teresa Marta Ana Sara".split(" ");
+const NM="Noah Ben Leon Paul Finn Elias Jonas Luis Felix Maximilian Lukas Henry Theo Anton Emil Oskar Moritz Julian David Alexander Daniel Tobias Michael Thomas Stefan Andreas Markus Christian Martin Peter Jürgen Klaus Wolfgang Matthias Sebastian Florian Johannes Jakob Niklas Philipp Samuel Simon Tim Eliot Adrian Benedikt Carlos Dominik Eric Fabian Georg Hannes Ivan Jan Kilian Lennart Marco Nico Otto Raphael Silas Tom Urs Viktor Walter Xaver Yannick Zacharias Armin Bruno Cedric Dennis Erik Friedrich Gregor Hugo Ingo Joachim Konrad Ludwig Manuel Norbert Patrick Rainer Sven Timo Uwe Vincent Willi Noel Joan Pierre Jean Louis Antoine Mateo Diego Santiago Alejandro Lucas Gabriel Arthur Jules Nathan Raphaël Étienne Mathieu Georges Javier Miguel Pablo Sergio Fernando Rafael Andrés Álvaro Bernardo Cristóbal Emilio Federico Gonzalo Hernán Ignacio Joaquín Leonardo Nicolás Óscar Ramón Salvador Tomás".split(" ");
 const allW=()=>[...W,...NW,...NM,...custom];
 const norm=t=>{t=t.toLowerCase();if($("#ae").checked)t=t.replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue");return t.replace(/ß/g,"ss").replace(/œ/g,"oe").replace(/æ/g,"ae").normalize("NFKD").replace(/[^a-z]/g,"")};
 const val=t=>[...norm(t)].reduce((s,c)=>s+T[c.charCodeAt(0)-97],0);
@@ -114,100 +190,110 @@ const prime=n=>{const f=fac(n);return f.length==1&&f[0][1]==1};
 const qs=n=>[...String(Math.abs(n))].reduce((a,d)=>a+ +d,0),gcd=(a,b)=>b?gcd(b,a%b):a;
 const find=(list,z,tol,anf="",nach="")=>{const a=norm(anf)[0];return[...new Set(list)].map(e=>{const s=val(nach?e+" "+nach:e);return[e,s,s-z]}).filter(([e,s,d])=>s&&Math.abs(d)<=tol&&(!a||norm(e).startsWith(a))).sort((x,y)=>Math.abs(x[2])-Math.abs(y[2])||x[0].localeCompare(y[0]))};
 const fav=new Set(ld("pp-fav",[]));
-// Ergebnistabelle: Sortieren per Klick, ★ für Favoriten, Kopieren
+// Ergebnistabelle: Sortieren per Klick, ★ für Favoriten, Kopieren. Spaltenköpfe sind Übersetzungsschlüssel.
 function show(el,cols,rows){el._c=cols;el._r=rows;el._s=null;el._d=1;draw(el)}
-function draw(el){let r=[...el._r];const k=(v,t)=>t=="d"?Math.abs(v??1e9):t=="n"?v:String(v??"");
-if(el._s!=null){const i=el._s,t=el._c[i][1];r.sort((a,b)=>(t=="t"?k(a[i],t).localeCompare(k(b[i],t)):k(a[i],t)-k(b[i],t))*el._d)}
+function draw(el){let r=[...el._r];const k=(v,ty)=>ty=="d"?Math.abs(v??1e9):ty=="n"?v:String(v??"");
+if(el._s!=null){const i=el._s,ty=el._c[i][1];r.sort((a,b)=>(ty=="t"?k(a[i],ty).localeCompare(k(b[i],ty)):k(a[i],ty)-k(b[i],ty))*el._d)}
 el._v=r;
-if(!r.length){el.innerHTML="<p class=m>Keine Treffer. Toleranz erhöhen oder eine eigene Liste laden.</p>";return}
-const f=(v,t)=>v==null?"–":t=="d"?(v>0?"+"+v:v):v;
-el.innerHTML=`<div class=bar><button data-k=1>Kopieren</button><span class=n>${r.length} Einträge</span></div><div class=sc><table><tr><th>★${el._c.map((c,i)=>`<th data-i=${i}>${esc(c[0])}${el._s==i?(el._d>0?" ▲":" ▼"):""}`).join("")}${r.map(x=>`<tr><td class="s${fav.has(x[0])?" on":""}" data-f="${esc(x[0])}">★${x.map((v,i)=>`<td>${esc(f(v,el._c[i][1]))}`).join("")}`).join("")}</table></div>`}
+if(!r.length){el.innerHTML=`<p class=m>${esc(tr("nohits"))}</p>`;return}
+const f=(v,ty)=>v==null?"–":ty=="d"?(v>0?"+"+v:v):v;
+el.innerHTML=`<div class=bar><button data-k=1>${esc(tr("copy"))}</button><span class=n>${esc(tr("entries",r.length))}</span></div><div class=sc><table><tr><th>★${el._c.map((c,i)=>`<th data-i=${i}>${esc(tr(c[0]))}${el._s==i?(el._d>0?" ▲":" ▼"):""}`).join("")}${r.map(x=>`<tr><td class="s${fav.has(x[0])?" on":""}" data-f="${esc(x[0])}">★${x.map((v,i)=>`<td>${esc(f(v,el._c[i][1]))}`).join("")}`).join("")}</table></div>`}
 document.addEventListener("click",async e=>{const t=e.target,el=t.closest(".tb");if(!el)return;
 if(t.dataset.f!=null){const n=t.dataset.f;fav.has(n)?fav.delete(n):fav.add(n);sv("pp-fav",[...fav]);document.querySelectorAll(".tb").forEach(x=>x._c&&x!==$("#fv")&&draw(x));favs()}
 else if(t.dataset.i!=null){const i=+t.dataset.i;el._d=el._s==i?-el._d:1;el._s=i;draw(el)}
-else if(t.dataset.k){const x=[el._c.map(c=>c[0]).join("\t"),...el._v.map(r=>r.map(v=>v??"").join("\t"))].join("\n");
+else if(t.dataset.k){const x=[el._c.map(c=>tr(c[0])).join("\t"),...el._v.map(r=>r.map(v=>v??"").join("\t"))].join("\n");
 try{await navigator.clipboard.writeText(x)}catch(_){const a=document.createElement("textarea");a.value=x;document.body.append(a);a.select();document.execCommand("copy");a.remove()}
-el.querySelector(".n").textContent="kopiert"}});
-function favs(){show($("#fv"),[["Name","t"],["Summe","n"],["Primfaktoren","t"]],[...fav].sort((a,b)=>a.localeCompare(b)).map(n=>{const s=val(n);return[n,s,ft(s)]}))}
-function wort(){const t=$("#w").value.trim(),o=$("#wo");if(!norm(t)){o.innerHTML="<p class=m>Bitte ein Wort oder einen Namen eingeben.</p>";return}
+el.querySelector(".n").textContent=tr("copied")}});
+function favs(){show($("#fv"),[["c_name","t"],["c_sum","n"],["c_fac","t"]],[...fav].sort((a,b)=>a.localeCompare(b)).map(n=>{const s=val(n);return[n,s,ft(s)]}))}
+function wort(){const t=$("#w").value.trim(),o=$("#wo");if(!norm(t)){o.innerHTML=`<p class=m>${esc(tr("enterword"))}</p>`;return}
 const z=[...norm(t)].map(c=>[c.toUpperCase(),T[c.charCodeAt(0)-97]]),s=z.reduce((a,x)=>a+x[1],0),w=t.split(/\s+/),
 g=find(allW(),s,0).filter(r=>norm(r[0])!=norm(t)).slice(0,60).map(r=>esc(r[0]));
-o.innerHTML=`<h3>${esc(t)}</h3><p class=m>${z.map(x=>x[0]+"("+x[1]+")").join(" + ")}</p><p>Wert <span class=big>${s}</span></p><p>${prime(s)?"Primzahl":"Keine Primzahl"}; Primfaktoren: ${ft(s)}; Quersumme: ${qs(s)}</p>${w.length>1?`<p><b>Einzelne Wörter:</b> ${w.map(x=>esc(x)+" = "+val(x)).join(", ")}</p>`:""}<p><b>Wörter mit gleichem Wert:</b> ${g.join(", ")||"<span class=m>keine in der Liste</span>"}</p>`}
-function zahl(){const n=parseInt($("#zn").value),t=parseInt($("#zt").value||0);if(isNaN(n)){$("#zi").textContent="Bitte eine ganze Zahl eingeben.";return}
-$("#zi").textContent=`${n}: ${prime(n)?"Primzahl":"keine Primzahl"}; Primfaktoren ${ft(n)}; Quersumme ${qs(n)}`;
-show($("#zv"),[["Eintrag","t"],["Summe","n"],["Abweichung","d"]],find(allW(),n,t))}
-function namen(){const z=parseInt($("#nz").value),t=parseInt($("#nt").value||0),g=$("#ng").value;if(isNaN(z)){$("#ns").textContent="Bitte eine ganze Zahl eingeben.";return}
+o.innerHTML=`<h3>${esc(t)}</h3><p class=m>${z.map(x=>x[0]+"("+x[1]+")").join(" + ")}</p><p>${esc(tr("value"))} <span class=big>${s}</span></p><p>${esc(cap(prime(s)?tr("prime_l"):tr("notprime_l")))}; ${esc(tr("c_fac"))}: ${ft(s)}; ${esc(tr("c_qs"))}: ${qs(s)}</p>${w.length>1?`<p><b>${esc(tr("singlew"))}:</b> ${w.map(x=>esc(x)+" = "+val(x)).join(", ")}</p>`:""}<p><b>${esc(tr("samew"))}:</b> ${g.join(", ")||`<span class=m>${esc(tr("none_in_list"))}</span>`}</p>`}
+function zahl(){const n=parseInt($("#zn").value),t=parseInt($("#zt").value||0);if(isNaN(n)){$("#zi").textContent=tr("enterint");return}
+$("#zi").textContent=tr("numinfo",n,prime(n)?tr("prime_l"):tr("notprime_l"),ft(n),qs(n));
+show($("#zv"),[["c_entry","t"],["c_sum","n"],["c_dev","d"]],find(allW(),n,t))}
+function namen(){const z=parseInt($("#nz").value),t=parseInt($("#nt").value||0),g=$("#ng").value;if(isNaN(z)){$("#ns").textContent=tr("enterint");return}
 let l=[...custom];if(g!="m")l=l.concat(NW);if(g!="w")l=l.concat(NM);
-const r=find(l,z,t,$("#na").value,$("#nn").value.trim());$("#ns").textContent=`${r.length} Treffer für ${z}`+(t?` (±${t})`:"");
-show($("#nv"),[["Eintrag","t"],["Summe","n"],["Abweichung","d"]],r)}
+const r=find(l,z,t,$("#na").value,$("#nn").value.trim());$("#ns").textContent=tr("hitsfor",r.length,z)+(t?` (±${t})`:"");
+show($("#nv"),[["c_entry","t"],["c_sum","n"],["c_dev","d"]],r)}
 function liste(){const z=$("#lz").value.trim()===""?null:parseInt($("#lz").value),seen=new Set(),rows=[];let skip=0;
-for(let e of $("#lt").value.split(/[\n;,\t]+/)){e=e.trim();if(!e||seen.has(e.toLowerCase()))continue;seen.add(e.toLowerCase());const s=val(e);if(!s){skip++;continue}rows.push([e,s,z==null?null:s-z,prime(s)?"ja":"nein",ft(s),qs(s)])}
-$("#ls").textContent=rows.length+" Einträge berechnet"+(skip?`, ${skip} ohne Buchstaben übersprungen`:"");
-show($("#lv"),[["Eintrag","t"],["Summe","n"],["Abw. vom Ziel","d"],["Primzahl?","t"],["Primfaktoren","t"],["Quersumme","n"]],rows)}
-function vgl(){const a=$("#va").value.trim(),b=$("#vb").value.trim(),o=$("#vo");if(!norm(a)||!norm(b)){o.innerHTML="<p class=m>Bitte zwei Wörter eingeben.</p>";return}
+for(let e of $("#lt").value.split(/[\n;,\t]+/)){e=e.trim();if(!e||seen.has(e.toLowerCase()))continue;seen.add(e.toLowerCase());const s=val(e);if(!s){skip++;continue}rows.push([e,s,z==null?null:s-z,prime(s)?tr("yes"):tr("no"),ft(s),qs(s)])}
+$("#ls").textContent=tr("listdone",rows.length)+(skip?tr("listskip",skip):"");
+show($("#lv"),[["c_entry","t"],["c_sum","n"],["c_devt","d"],["c_isp","t"],["c_fac","t"],["c_qs","n"]],rows)}
+function vgl(){const a=$("#va").value.trim(),b=$("#vb").value.trim(),o=$("#vo");if(!norm(a)||!norm(b)){o.innerHTML=`<p class=m>${esc(tr("twowords"))}</p>`;return}
 const x=val(a),y=val(b),g=gcd(x,y),cf=fac(x).map(f=>f[0]).filter(p=>fac(y).some(f=>f[0]==p));
-o.innerHTML=`<p><b>${esc(a)}</b> = <span class=big>${x}</span> (${ft(x)})</p><p><b>${esc(b)}</b> = <span class=big>${y}</span> (${ft(y)})</p><p>${x==y?"<b>Gleicher Wert: die Wörter sind primosophisch äquivalent.</b>":"Differenz "+Math.abs(x-y)+", Summe "+(x+y)}</p><p>${g>1?"Größter gemeinsamer Teiler: "+g+" ("+ft(g)+")":"Keine gemeinsamen Primfaktoren."}${cf.length?" Gemeinsame Primfaktoren: "+cf.join(", "):""}</p>`}
+o.innerHTML=`<p><b>${esc(a)}</b> = <span class=big>${x}</span> (${ft(x)})</p><p><b>${esc(b)}</b> = <span class=big>${y}</span> (${ft(y)})</p><p>${x==y?`<b>${esc(tr("equal"))}</b>`:esc(tr("diffsum",Math.abs(x-y),x+y))}</p><p>${esc(g>1?tr("gcd",g,ft(g)):tr("nogcd"))}${cf.length?" "+esc(tr("commonf",cf.join(", "))):""}</p>`}
 // Tabs, Einstellungen
-const TABS=["Wort berechnen","Zahl → Wörter","Namen vorschlagen","Liste prüfen","Vergleich","Favoriten"];
-$("#nav").innerHTML=TABS.map((t,i)=>`<button data-t=${i}>${t}</button>`).join("");
-function tab(i){document.querySelectorAll(".tab").forEach((s,j)=>s.classList.toggle("on",i==j));document.querySelectorAll("#nav button").forEach((b,j)=>b.classList.toggle("on",i==j));if(i==5)favs()}
+function nav(){$("#nav").innerHTML=[0,1,2,3,4,5].map(i=>`<button data-t=${i}>${esc(tr("tab"+i))}</button>`).join("")}
+function tab(i){curTab=i;document.querySelectorAll(".tab").forEach((s,j)=>s.classList.toggle("on",i==j));document.querySelectorAll("#nav button").forEach((b,j)=>b.classList.toggle("on",i==j));if(i==5)favs()}
 $("#nav").onclick=e=>e.target.dataset.t!=null&&tab(+e.target.dataset.t);
-$("#sys").innerHTML=Object.keys(SYS).map(k=>`<option>${k}</option>`).join("");
-const pr=ld("pp-pref",{});if(SYS[pr.sys]){$("#sys").value=pr.sys;T=SYS[pr.sys]}if(pr.ae===false)$("#ae").checked=false;if(pr.th)document.documentElement.dataset.theme=pr.th;
-const save=()=>sv("pp-pref",{sys:$("#sys").value,ae:$("#ae").checked,th:document.documentElement.dataset.theme||""});
-function reset(){["wo","vo"].forEach(i=>$("#"+i).innerHTML="");["zv","nv","lv"].forEach(i=>{$("#"+i)._c=null;$("#"+i).innerHTML=""});["zi","ls"].forEach(i=>$("#"+i).textContent="");favs()}
-$("#sys").onchange=()=>{T=SYS[$("#sys").value];reset();save()};
+const sysOpts=()=>{$("#sys").innerHTML=Object.keys(SYS).map(k=>`<option value="${k}">${esc(tr("sys_"+k))}</option>`).join("");$("#sys").value=sysK};
+if(SYS[pr.sys]){sysK=pr.sys;T=SYS[sysK]}if(pr.ae===false)$("#ae").checked=false;if(pr.th)document.documentElement.dataset.theme=pr.th;
+const save=()=>sv("pp-pref",{sys:sysK,ae:$("#ae").checked,th:document.documentElement.dataset.theme||"",lg:lang});
+function reset(){["wo","vo"].forEach(i=>$("#"+i).innerHTML="");["zv","nv","lv"].forEach(i=>{$("#"+i)._c=null;$("#"+i).innerHTML=""});["zi","ls","ns"].forEach(i=>$("#"+i).textContent="");if(!kab)$("#kst").textContent="";favs()}
+$("#sys").onchange=()=>{sysK=$("#sys").value;T=SYS[sysK];reset();save()};
 $("#ae").onchange=save;
+$("#lg").onchange=()=>{lang=$("#lg").value;apply();save()};
 $("#th").onclick=()=>{const d=document.documentElement,cur=d.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");d.dataset.theme=cur=="dark"?"light":"dark";save()};
-$("#lf").onchange=async e=>{const f=e.target.files[0];if(!f)return;custom=(await f.text()).split(/\r?\n/).map(z=>z.split(/[;\t]/)[0].trim()).filter(Boolean);$("#cl").textContent=custom.length+" eigene Einträge"};
+const clText=()=>$("#cl").textContent=custom.length?tr("ownN",custom.length):"";
+$("#lf").onchange=async e=>{const f=e.target.files[0];if(!f)return;custom=(await f.text()).split(/\r?\n/).map(z=>z.split(/[;\t]/)[0].trim()).filter(Boolean);clText()};
 document.addEventListener("keydown",e=>{if(e.key=="Enter"&&e.target.tagName=="INPUT"){const b=e.target.closest("section")?.querySelector("button.go");b&&b.click()}});
+// Sprache anwenden: alle statischen Texte, Tabs, Auswahllisten; Ergebnisse werden zurückgesetzt
+function apply(){document.documentElement.lang=lang;$("#lg").value=lang;
+document.querySelectorAll("[data-i]").forEach(e=>e.textContent=tr(e.dataset.i));
+document.querySelectorAll("[data-p]").forEach(e=>e.placeholder=tr(e.dataset.p));
+document.querySelectorAll("[data-ti]").forEach(e=>e.title=tr(e.dataset.ti));
+document.querySelectorAll("[data-a]").forEach(e=>e.setAttribute("aria-label",tr(e.dataset.a)));
+sysOpts();nav();kdl(getM());clText();reset();tab(curTab)}
 // ---- KI-Suche: nur in der lokal geöffneten Datei, dort darf der Browser andere Server ansprechen
 const PROV={"Claude (Anthropic)":{b:"https://api.anthropic.com/v1",m:["claude-sonnet-5-5","claude-opus-5-5","claude-haiku-5-5"]},"OpenAI":{b:"https://api.openai.com/v1",m:["gpt-6.2-astra","gpt-6.2-sol","gpt-6-luna"]},"OpenRouter (free)":{b:"https://openrouter.ai/api/v1",m:["meta-llama/llama-3.3-70b-instruct:free"]},"Ollama (lokal)":{b:"http://localhost:11434/v1",m:["llama3.1"],nk:1}};
 const KS=ld("pp-ki",{}),KM={};let kcur,kab=null;
 const kst=t=>$("#kst").textContent=t;
 const hdr=(p,k)=>{const h={"content-type":"application/json"};if(p[0]=="C"){h["x-api-key"]=k;h["anthropic-version"]="2023-06-01";h["anthropic-dangerous-direct-browser-access"]="true"}else if(k)h.Authorization="Bearer "+k;return h};
-async function call(url,opt){const r=await fetch(url,opt),d=await r.json().catch(()=>({}));if(!r.ok||d.error){const c=r.ok?d.error.code:r.status,e=new Error("API-Fehler"+(c?" "+c:"")+": "+(d.error?.message||r.statusText||"unbekannt"));e.code=typeof c=="number"?c:undefined;throw e}return d}
-async function ask(p,k,m,prompt,sig){const sys="Du bist ein präziser Assistent für die Suche nach Vornamen. Antworte ausschließlich mit einem JSON-Array.",b=PROV[p].b,o={method:"POST",headers:hdr(p,k),signal:sig};
+async function call(url,opt){const r=await fetch(url,opt),d=await r.json().catch(()=>({}));if(!r.ok||d.error){const c=r.ok?d.error.code:r.status,e=new Error(tr("apierr")+(c?" "+c:"")+": "+(d.error?.message||r.statusText||tr("unknown")));e.code=typeof c=="number"?c:undefined;throw e}return d}
+async function ask(p,k,m,prompt,sig){const sys=tr("ksys"),b=PROV[p].b,o={method:"POST",headers:hdr(p,k),signal:sig};
 if(p[0]=="C"){const d=await call(b+"/messages",{...o,body:JSON.stringify({model:m,max_tokens:4000,system:sys,messages:[{role:"user",content:prompt}]})});return(d.content||[]).map(x=>x.text||"").join("")}
 const d=await call(b+"/chat/completions",{...o,body:JSON.stringify({model:m,messages:[{role:"system",content:sys},{role:"user",content:prompt}]})});return d.choices?.[0]?.message?.content||""}
-function kparse(t){const a=t.indexOf("["),b=t.lastIndexOf("]");if(a<0||b<=a)return[];try{return JSON.parse(t.slice(a,b+1)).flatMap(d=>d&&typeof d=="object"&&String(d.name||"").trim()?[[String(d.name).trim(),String(d.bedeutung||"").trim()]]:typeof d=="string"&&d.trim()?[[d.trim(),""]]:[])}catch(_){return[]}}
-function kprompt(wunsch,vz,tol,nach,nw,z,anf,tried,n,zus){const al=[...Array(26).keys()].map(i=>String.fromCharCode(65+i)+"="+T[i]).join(", "),t=tol?` (Toleranz ±${tol})`:"";
-const L=[`Jeder Buchstabe hat einen festen Zahlenwert (${$("#sys").value}): ${al}.`,"Der Wert eines Namens ist die Summe seiner Buchstabenwerte.",`Gesucht werden Vornamen. Wunsch: ${wunsch||"keine besonderen Vorgaben"}.`];
-L.push(nach?`Der Nachname „${nach}“ hat den Wert ${nw}. Die Gesamtsumme soll ${z}${t} sein, der Vorname allein also ${vz}${t}.`:`Der Vorname soll den Wert ${vz}${t} haben.`);
-if(anf)L.push(`Der Name soll mit „${anf.toUpperCase()}“ beginnen.`);
-if(tried.size)L.push("Bisherige Versuche mit der vom Programm exakt berechneten Vornamenssumme (nicht wiederholen, aber daraus lernen: ähnliche Namen mit einem Buchstaben mehr oder weniger können die Zielsumme treffen):",[...tried.values()].sort((a,b)=>Math.abs(a[1]-vz)-Math.abs(b[1]-vz)).slice(0,40).map(x=>x[0]+"="+x[1]).join("; "));
-if(zus)L.push("Zusätzliche Vorgabe des Nutzers: "+zus);
-L.push(`Nenne ${n} neue, real existierende Vornamen als JSON-Array: [{"name": "...", "bedeutung": "sehr kurz"}]. Rechne die Summe möglichst selbst nach; das Programm prüft sie noch einmal.`);return L.join("\n")}
+// Die KI darf den Bedeutungs-Schlüssel je nach Prompt-Sprache bedeutung / meaning / signification / significado nennen
+const kmean=d=>String(d.bedeutung||d.meaning||d.signification||d.significado||"").trim();
+function kparse(t){const a=t.indexOf("["),b=t.lastIndexOf("]");if(a<0||b<=a)return[];try{return JSON.parse(t.slice(a,b+1)).flatMap(d=>d&&typeof d=="object"&&String(d.name||"").trim()?[[String(d.name).trim(),kmean(d)]]:typeof d=="string"&&d.trim()?[[d.trim(),""]]:[])}catch(_){return[]}}
+function kprompt(wunsch,vz,tol,nach,nw,z,anf,tried,n,zus){const al=[...Array(26).keys()].map(i=>String.fromCharCode(65+i)+"="+T[i]).join(", "),tl=tol?tr("ptol",tol):"";
+const q=[tr("p1",tr("sys_"+sysK),al),tr("p2"),tr("p3",wunsch||tr("p3none"))];
+q.push(nach?tr("p4",nach,nw,z,tl,vz):tr("p4b",vz,tl));
+if(anf)q.push(tr("p5",anf.toUpperCase()));
+if(tried.size)q.push(tr("p6"),[...tried.values()].sort((a,b)=>Math.abs(a[1]-vz)-Math.abs(b[1]-vz)).slice(0,40).map(x=>x[0]+"="+x[1]).join("; "));
+if(zus)q.push(tr("p7",zus));
+q.push(tr("p8",n));return q.join("\n")}
 async function kstart(){const z=parseInt($("#nz").value),tol=parseInt($("#nt").value||0),nach=$("#nn").value.trim(),anf=norm($("#na").value)[0]||"",p=$("#kp").value,key=$("#kk").value.trim(),m0=getM(),n=Math.max(1,Math.min(8,parseInt($("#kr").value)||4)),nw=nach?val(nach):0,vz=z-nw;
-if(isNaN(z)||vz<1){kst(isNaN(z)?"Bitte eine ganze Zahl als Zielsumme eingeben.":"Die Zielsumme ist kleiner als der Wert des Nachnamens.");return}
-if((!key&&!PROV[p].nk)||!m0){kst("Bitte API-Schlüssel und Modell angeben.");return}
+if(isNaN(z)||vz<1){kst(isNaN(z)?tr("kai_target"):tr("kai_small"));return}
+if((!key&&!PROV[p].nk)||!m0){kst(tr("kai_need"));return}
 ksave();const ctl=kab=new AbortController(),tried=new Map(),hits=new Map(),ml=[m0,...(KM[p]||[]).filter(m=>m!=m0)].slice(0,6);let mi=0;
 $("#kgo").disabled=true;$("#kx").disabled=false;$("#kpr").max=n;$("#kpr").value=0;
 try{for(let r=1;r<=n;r++){let txt;
-for(;;){kst(`Runde ${r}/${n}: warte auf die KI (${ml[mi]}) …`);
+for(;;){kst(tr("kai_wait",r,n,ml[mi]));
 try{txt=await ask(p,key,ml[mi],kprompt($("#kw").value.trim(),vz,tol,nach,nw,z,anf,tried,60,$("#kz").value.trim()),ctl.signal);
-if(!kparse(txt).length&&mi+1<ml.length)throw Object.assign(new Error("keine brauchbare Liste"),{code:400});break}
-catch(e){const c=e.code;if(ctl.signal.aborted||mi+1>=ml.length||!(c==400||c==402||c==404||c==408||c==429||c>=500))throw e;kst(`${ml[mi]} nicht nutzbar (${e.message}) – wechsle zu ${ml[mi+1]} …`);mi++}}
+if(!kparse(txt).length&&mi+1<ml.length)throw Object.assign(new Error(tr("kai_nolist")),{code:400});break}
+catch(e){const c=e.code;if(ctl.signal.aborted||mi+1>=ml.length||!(c==400||c==402||c==404||c==408||c==429||c>=500))throw e;kst(tr("kai_switch",ml[mi],e.message,ml[mi+1]));mi++}}
 for(const[nm,b]of kparse(txt)){const k=norm(nm);if(!k||tried.has(k)||(anf&&!k.startsWith(anf)))continue;const s=val(nm);tried.set(k,[nm,s,b]);const g=s+nw;if(Math.abs(g-z)<=tol)hits.set(k,[nm,g,g-z,b])}
-$("#kpr").value=r;show($("#nv"),[["Eintrag","t"],["Summe","n"],["Abweichung","d"],["Bedeutung","t"]],[...hits.values()].sort((a,b)=>Math.abs(a[2])-Math.abs(b[2])||a[0].localeCompare(b[0])));
+$("#kpr").value=r;show($("#nv"),[["c_entry","t"],["c_sum","n"],["c_dev","d"],["c_mean","t"]],[...hits.values()].sort((a,b)=>Math.abs(a[2])-Math.abs(b[2])||a[0].localeCompare(b[0])));
 if(hits.size>=25)break}
-kst(`${hits.size} KI-Treffer, Summen vom Programm geprüft`)}
-catch(e){kst(e.name=="AbortError"?`Abgebrochen – ${hits.size} Treffer aus den fertigen Runden`:e.message+(e.code?"":" – keine Verbindung oder vom Browser blockiert (CORS). Bei Ollama den Dienst mit OLLAMA_ORIGINS=* starten."))}
+kst(tr("kai_done",hits.size))}
+catch(e){kst(e.name=="AbortError"?tr("kai_abort",hits.size):e.message+(e.code?"":tr("kai_cors")))}
 finally{$("#kgo").disabled=false;$("#kx").disabled=true;kab=null}}
 const kev=()=>$("#kel").style.display=$("#km").value=="__e"?"":"none";
 const getM=()=>($("#km").value=="__e"?$("#kme").value:$("#km").value).trim();
 const setM=m=>{const s=$("#km");if(m&&[...s.options].some(o=>o.value==m))s.value=m;else if(m){s.value="__e";$("#kme").value=m}else s.selectedIndex=0;kev()};
-const kdl=cur=>{const p=$("#kp").value;$("#km").innerHTML=(KM[p]||PROV[p].m).map(m=>`<option value="${esc(m)}">${esc(m)}</option>`).join("")+'<option value="__e">Eigenes Modell …</option>';setM(cur)};
+const kdl=cur=>{const p=$("#kp").value;$("#km").innerHTML=(KM[p]||PROV[p].m).map(m=>`<option value="${esc(m)}">${esc(m)}</option>`).join("")+`<option value="__e">${esc(tr("ownmodel"))}</option>`;setM(cur)};
 function kfill(){const p=$("#kp").value;$("#kk").value=(KS.keys||{})[p]||"";kdl((KS.models||{})[p])}
 function ksave(){(KS.models=KS.models||{})[kcur]=getM();KS.p=kcur;if($("#ks").checked)(KS.keys=KS.keys||{})[kcur]=$("#kk").value.trim();else KS.keys={};sv("pp-ki",KS)}
-async function kmod(){const p=$("#kp").value;kst("Lade Modellliste …");
+async function kmod(){const p=$("#kp").value;kst(tr("loadingm"));
 try{const d=await call(PROV[p].b+"/models",{headers:hdr(p,$("#kk").value.trim())});let ids=(d.data||[]).map(m=>m.id).filter(Boolean).sort();if(p.includes("free"))ids=ids.filter(i=>i.endsWith(":free"));
-if(!ids.length){kst("Keine Modelle gefunden");return}const cur=getM();KM[p]=ids;kdl(ids.includes(cur)?cur:ids[0]);kst(ids.length+" Modelle geladen")}
-catch(e){kst(e.message+(e.code?"":" – keine Verbindung oder vom Browser blockiert (CORS)."))}}
+if(!ids.length){kst(tr("nomodels"));return}const cur=getM();KM[p]=ids;kdl(ids.includes(cur)?cur:ids[0]);kst(tr("nmodels",ids.length))}
+catch(e){kst(e.message+(e.code?"":tr("kai_cors2")))}}
 $("#kp").innerHTML=Object.keys(PROV).map(k=>`<option>${k}</option>`).join("");
 if(PROV[KS.p])$("#kp").value=KS.p;kcur=$("#kp").value;$("#ks").checked=!!Object.keys(KS.keys||{}).length;kfill();
 $("#kp").onchange=()=>{ksave();kcur=$("#kp").value;kfill()};$("#ks").onchange=ksave;$("#km").onchange=kev;
-tab(0);favs();
+apply();
 </script>
 </body>
 </html>
