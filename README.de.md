@@ -13,7 +13,7 @@
 
 [Schnellstart](#-schnellstart) · [Funktionen](#-funktionen) · [KI-Suche](#-ki-namenssuche) · [Web-Version](#-web-version) · [Daten](#-daten--einstellungen) · [Hilfe](#-fehlersuche)
 
-<img src="docs/screenshot-hell.png" width="49%" alt="Primosophie im hellen Design"> <img src="docs/screenshot-dunkel.png" width="49%" alt="Primosophie im dunklen Design">
+<img src="docs/screenshot-hell-fr.png" width="49%" alt="Primosophie im hellen Design"> <img src="docs/screenshot-dunkel-fr.png" width="49%" alt="Primosophie im dunklen Design">
 
 </div>
 
@@ -24,12 +24,12 @@
 | | |
 |---|---|
 | 🧮 **Rechnen** | Wert, Primfaktoren, Quersumme und Wörter mit gleichem Wert |
-| 🔎 **Zahl → Wörter** | Passende Wörter zu einer Zahl, auch mit Toleranz |
+| 🔎 **Nombre → mots** | Passende Wörter zu einer Zahl, auch mit Toleranz |
 | 👶 **Namen finden** | Aus Listen oder per **KI** zu einer Zielsumme, optional mit Nachname |
 | 📋 **Listen prüfen** | Viele Einträge auf einmal, auch aus einer Datei |
-| ⭐ **Favoriten** | Doppelklick markiert, dauerhaft gespeichert |
+| ⭐ **Favoris** | Doppelklick markiert, dauerhaft gespeichert |
 | 📤 **Export** | CSV (Excel) und TXT, Kopieren in die Zwischenablage |
-| 🌙 **Komfort** | Dunkelmodus, Schriftgröße, wählbare Buchstabenwerte |
+| 🌙 **Komfort** | Dunkelmodus, Schriftgröße, wählbare Valeurs des lettres |
 | 🔐 **Schlüssel** | API-Schlüssel optional im Schlüsselbund des Systems |
 | 🌐 **Web** | Auch als einzelne HTML-Seite verfügbar |
 
@@ -44,7 +44,7 @@ python3 primosophie.py
 
 ## 🧮 So wird gerechnet
 
-Jeder Buchstabe hat einen festen Wert: **A = 1**, danach die Primzahlen.
+Jeder Buchstabe hat einen festen Wert: **A = 1**, danach die Primzahlen. Diese Methode funktioniert **nur auf Französisch**: Sie ist für französische Wörter und Namen gedacht.
 
 | A | B | C | D | E | F | G | H | I | J | K | L | M |
 |--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
@@ -61,24 +61,24 @@ Anna = A(1) + N(41) + N(41) + A(1) = 84
 Anna Maria = 84 + 117 = 201 = 3 × 67
 ```
 
-Umlaute werden aufgelöst (ä → ae, ö → oe, ü → ue, ß → ss); das lässt sich abschalten (dann ä → a usw.). Über „Buchstabenwerte“ oben im Fenster gibt es zwei weitere Systeme: **A=1 … Z=26** und **Pythagoreisch (1–9)**. Beim Wechsel werden angezeigte Ergebnisse geleert, weil ihre Summen nicht mehr stimmen.
+Umlaute werden aufgelöst (ä → ae, ö → oe, ü → ue, ß → ss); das lässt sich abschalten (dann ä → a usw.). Über „Valeurs des lettres“ oben im Fenster gibt es zwei weitere Systeme: **A=1 … Z=26** und **Pythagoreisch (1–9)**. Beim Wechsel werden angezeigte Ergebnisse geleert, weil ihre Summen nicht mehr stimmen.
 
 ## 🗂 Die Tabs
 
 | Tab | Was er kann |
 |---|---|
-| **Wort berechnen** | Buchstabenzerlegung, Summe, Primzahl?, Primfaktoren, Quersumme, Wörter mit gleichem Wert |
-| **Zahl → Wörter** | Wörter aus der eingebauten oder einer eigenen Liste, die zu einer Zahl (± Toleranz) passen |
-| **Namen vorschlagen** | Zielsumme, Toleranz, Nachname, Anfangsbuchstabe, Geschlecht; Suche in Listen oder per KI |
-| **Liste prüfen** | Ein Eintrag pro Zeile (auch mit `;` oder `,`), optional mit Zielsumme und Abweichung |
-| **Vergleich** | Zwei Wörter: Differenz, größter gemeinsamer Teiler, gemeinsame Primfaktoren |
-| **Favoriten** | Alle mit ★ markierten Einträge |
+| **Calculer un mot** | Buchstabenzerlegung, Summe, Primzahl?, Primfaktoren, Quersumme, Wörter mit gleichem Wert |
+| **Nombre → mots** | Wörter aus der eingebauten oder einer eigenen Liste, die zu einer Zahl (± Toleranz) passen |
+| **Suggérer des prénoms** | Zielsumme, Toleranz, Nachname, Anfangsbuchstabe, Geschlecht; Suche in Listen oder per KI |
+| **Vérifier une liste** | Ein Eintrag pro Zeile (auch mit `;` oder `,`), optional mit Zielsumme und Abweichung |
+| **Comparer** | Zwei Wörter: Differenz, größter gemeinsamer Teiler, gemeinsame Primfaktoren |
+| **Favoris** | Alle mit ★ markierten Einträge |
 
-**Eigene Listen** laden über „Wortliste laden …“ bzw. „Eigene Namensliste …“: Textdatei, ein Eintrag pro Zeile (Text nach `;` oder Tabulator wird ignoriert).
+**Eigene Listen** laden über „Charger une liste de mots …“ bzw. „Liste de prénoms perso …“: Textdatei, ein Eintrag pro Zeile (Text nach `;` oder Tabulator wird ignoriert).
 
 ### Ergebnistabellen
 
-Überall gleich: **Spaltenkopf anklicken** zum Sortieren, **Filter** über dem Ergebnis, **Doppelklick** setzt einen Favoriten, **Kopieren** und **Exportieren …** (CSV mit Semikolon für Excel, oder TXT).
+Überall gleich: **Spaltenkopf anklicken** zum Sortieren, **Filter** über dem Ergebnis, **Doppelklick** setzt einen Favoris, **Kopieren** und **Exportieren …** (CSV mit Semikolon für Excel, oder TXT).
 
 ## 🤖 KI-Namenssuche
 
@@ -93,7 +93,7 @@ flowchart LR
     D -- Rückmeldung mit echten Summen --> B
 ```
 
-**So geht's:** Tab „Namen vorschlagen“ → Zielsumme einstellen → **Wunsch** eintragen (z. B. „französische Mädchennamen mit der Bedeutung Stärke“) → Anbieter und Modell wählen → **Mit KI suchen**.
+**So geht's:** Tab „Suggérer des prénoms“ → Zielsumme einstellen → **Wunsch** eintragen (z. B. „französische Mädchennamen mit der Bedeutung Stärke“) → Anbieter und Modell wählen → **Chercher avec l’IA**.
 
 ### Anbieter
 
@@ -102,17 +102,17 @@ flowchart LR
 | **Claude** (Anthropic) | kostenpflichtig | `ANTHROPIC_API_KEY` |
 | **OpenAI** | kostenpflichtig | `OPENAI_API_KEY` |
 | **OpenRouter (free)** | kostenlos (`:free`-Modelle, mit Limits) | `OPENROUTER_API_KEY` |
-| **Ollama (lokal)** | kostenlos, läuft auf dem eigenen Rechner | keiner nötig |
+| **Ollama (local)** | kostenlos, läuft auf dem eigenen Rechner | keiner nötig |
 
 <details>
 <summary><b>🆓 Kostenlos starten: OpenRouter</b></summary>
 
 1. Kostenlosen Account auf [openrouter.ai](https://openrouter.ai) anlegen und einen API-Schlüssel erzeugen.
 2. Im Programm den Anbieter **OpenRouter (free)** wählen und den Schlüssel eintragen.
-3. **Modelle laden** klicken – es erscheinen nur Modelle mit der Endung `:free`.
+3. **Charger les modèles** klicken – es erscheinen nur Modelle mit der Endung `:free`.
 4. Ein Modell wählen und suchen.
 
-Die Auswahl freier Modelle ändert sich oft; das voreingestellte Beispielmodell kann fehlen. Nach „Modelle laden“ stehen außerdem Ersatzmodelle für den automatischen Wechsel bereit.
+Die Auswahl freier Modelle ändert sich oft; das voreingestellte Beispielmodell kann fehlen. Nach „Charger les modèles“ stehen außerdem Ersatzmodelle für den automatischen Wechsel bereit.
 </details>
 
 <details>
@@ -120,7 +120,7 @@ Die Auswahl freier Modelle ändert sich oft; das voreingestellte Beispielmodell 
 
 1. Ollama installieren und starten.
 2. Ein Modell holen, z. B. `ollama pull llama3.1`.
-3. Im Programm **Ollama (lokal)** wählen, das Schlüsselfeld bleibt leer.
+3. Im Programm **Ollama (local)** wählen, das Schlüsselfeld bleibt leer.
 
 Alles bleibt auf dem eigenen Rechner, es entstehen keine Kosten.
 </details>
@@ -133,7 +133,7 @@ Alles bleibt auf dem eigenen Rechner, es entstehen keine Kosten.
 | 📶 **Fortschritt** | Balken pro Runde, dazu ein Hinweis auf die maximale Zahl der Anfragen |
 | 🔁 **Modellwechsel** | Bei Limit, Ausfall, Zeitüberschreitung oder unbrauchbarer Antwort probiert das Programm automatisch weitere Modelle (OpenRouter/Ollama). Bei falschem Schlüssel wechselt es nicht. |
 | 🧠 **Cache** | Frühere Vorschläge zum selben Wunsch werden bei neuer Zielsumme sofort geprüft, ohne Anfrage |
-| ✍️ **Zusatz** | Freitext für die KI, z. B. „nur seltene Namen“ |
+| ✍️ **Complément** | Freitext für die KI, z. B. „nur seltene Namen“ |
 | 🕘 **Verlauf** | Die letzten 50 Suchen, übernehmen oder erneut starten |
 
 > [!TIP]
@@ -145,8 +145,8 @@ Neben dem Desktop-Programm gibt es zwei Web-Versionen als einzelne Datei. Sie la
 
 | Funktion | Desktop `primosophie.py` | Web `primosophie.html` | Web + KI `primosophie-ki.html` |
 |---|:-:|:-:|:-:|
-| Rechnen, Zahl → Wörter, Namen aus Listen, Listen prüfen, Vergleich | ✅ | ✅ | ✅ |
-| Favoriten, Dunkelmodus, Buchstabensysteme | ✅ | ✅ | ✅ |
+| Rechnen, Nombre → mots, Namen aus Listen, Listen prüfen, Comparer | ✅ | ✅ | ✅ |
+| Favoris, Dunkelmodus, Buchstabensysteme | ✅ | ✅ | ✅ |
 | KI-Namenssuche mit Abbruch und Modellwechsel | ✅ | ❌ | ✅ |
 | Cache und Verlauf | ✅ | ❌ | ❌ |
 | CSV/TXT-Export | ✅ | ❌ (nur Kopieren) | ❌ (nur Kopieren) |
@@ -161,8 +161,8 @@ Desktop-Programm: Alles liegt im Benutzerordner (`~`) und ist nur für den Benut
 
 | Datei | Inhalt |
 |---|---|
-| `.primosophie.json` | Anbieter, Modelle, Design, Schriftgröße, Buchstabenwerte, Optionen |
-| `.primosophie_favoriten.json` | Favoriten |
+| `.primosophie.json` | Anbieter, Modelle, Design, Schriftgröße, Valeurs des lettres, Optionen |
+| `.primosophie_favoriten.json` | Favoris |
 | `.primosophie_verlauf.json` | Suchverlauf |
 | `.primosophie_cache.json` | frühere KI-Vorschläge je Wunsch |
 
@@ -172,12 +172,12 @@ Desktop-Programm: Alles liegt im Benutzerordner (`~`) und ist nur für den Benut
 > Ohne Schlüsselbund wird der Schlüssel **unverschlüsselt** in der Datei gespeichert. Die Beschriftung am Häkchen zeigt, was gerade gilt.
 
 > [!NOTE]
-> **Datenschutz:** Bei der KI-Suche gehen Wunsch, Zielsumme, Toleranz, Zusatz, ein ggf. eingegebener **Nachname** und die bisher versuchten Namen samt Summen an den gewählten Anbieter. Mit Ollama bleibt alles lokal; ohne KI-Suche wird nichts gesendet.
+> **Datenschutz:** Bei der KI-Suche gehen Wunsch, Zielsumme, Toleranz, Complément, ein ggf. eingegebener **Nachname** und die bisher versuchten Namen samt Summen an den gewählten Anbieter. Mit Ollama bleibt alles lokal; ohne KI-Suche wird nichts gesendet.
 
 ## 🩺 Fehlersuche
 
 <details>
-<summary><b>„Keine Verbindung zur API“</b></summary>
+<summary><b>„« Pas de connexion à l’API »“</b></summary>
 
 Internetverbindung prüfen. Bei Ollama muss der Dienst laufen.
 </details>
@@ -191,13 +191,13 @@ Der Schlüssel ist falsch oder hat keine Berechtigung für das Modell.
 <details>
 <summary><b>Fehler 429 (Limit erreicht)</b></summary>
 
-Bei `:free`-Modellen häufig. „Bei Fehlern anderes Modell versuchen“ aktivieren (und vorher „Modelle laden“ klicken) oder später erneut versuchen.
+Bei `:free`-Modellen häufig. „Bei Fehlern anderes Modell versuchen“ aktivieren (und vorher „Charger les modèles“ klicken) oder später erneut versuchen.
 </details>
 
 <details>
 <summary><b>Keine Treffer</b></summary>
 
-Mehr Runden, etwas Toleranz oder einen weiter gefassten Wunsch versuchen. Ein zusätzlicher Hinweis im Feld „Zusatz“ kann ebenfalls helfen.
+Mehr Runden, etwas Toleranz oder einen weiter gefassten Wunsch versuchen. Ein zusätzlicher Hinweis im Feld „Complément“ kann ebenfalls helfen.
 </details>
 
 <details>

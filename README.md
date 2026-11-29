@@ -13,12 +13,9 @@
 
 [Démarrage rapide](#-démarrage-rapide) · [Fonctionnalités](#-fonctionnalités) · [Recherche IA](#-recherche-de-prénoms-par-ia) · [Version web](#-version-web) · [Données](#-données-et-paramètres) · [Aide](#-dépannage)
 
-<img src="docs/screenshot-hell.png" width="49%" alt="Primosophie, thème clair"> <img src="docs/screenshot-dunkel.png" width="49%" alt="Primosophie, thème sombre">
+<img src="docs/screenshot-hell-fr.png" width="49%" alt="Primosophie, thème clair"> <img src="docs/screenshot-dunkel-fr.png" width="49%" alt="Primosophie, thème sombre">
 
 </div>
-
-> [!NOTE]
-> L’interface de l’application est actuellement en allemand ; ce README est disponible en quatre langues.
 
 ---
 
@@ -47,7 +44,7 @@ python3 primosophie.py
 
 ## 🧮 Méthode de calcul
 
-Chaque lettre a une valeur fixe : **A = 1**, puis les nombres premiers.
+Chaque lettre a une valeur fixe : **A = 1**, puis les nombres premiers. Cette méthode fonctionne **uniquement en français** : elle est conçue pour des mots et des prénoms français.
 
 | A | B | C | D | E | F | G | H | I | J | K | L | M |
 |--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
@@ -64,20 +61,20 @@ Anna = A(1) + N(41) + N(41) + A(1) = 84
 Anna Maria = 84 + 117 = 201 = 3 × 67
 ```
 
-Les trémas sont résolus (ä → ae, ö → oe, ü → ue, ß → ss) ; on peut le désactiver (alors ä → a, etc.). Sous « Buchstabenwerte », en haut de la fenêtre, deux autres systèmes sont disponibles : **A=1 … Z=26** et **pythagoricien (1–9)**. Le changement efface les résultats affichés, car leurs sommes ne correspondent plus.
+Les trémas sont résolus (ä → ae, ö → oe, ü → ue, ß → ss) ; on peut le désactiver (alors ä → a, etc.). Sous « Valeurs des lettres », en haut de la fenêtre, deux autres systèmes sont disponibles : **A=1 … Z=26** et **pythagoricien (1–9)**. Le changement efface les résultats affichés, car leurs sommes ne correspondent plus.
 
 ## 🗂 Les onglets
 
 | Onglet | Fonction |
 |---|---|
-| **Wort berechnen** (calculer un mot) | Décomposition en lettres, somme, premier ?, facteurs premiers, somme des chiffres, mots de même valeur |
-| **Zahl → Wörter** (nombre → mots) | Mots de la liste intégrée ou de la vôtre correspondant à un nombre (± tolérance) |
-| **Namen vorschlagen** (proposer des prénoms) | Somme cible, tolérance, nom de famille, initiale, genre ; recherche dans des listes ou avec l’IA |
-| **Liste prüfen** (vérifier une liste) | Une entrée par ligne (aussi séparées par `;` ou `,`), avec somme cible et écart en option |
-| **Vergleich** (comparaison) | Deux mots : différence, plus grand commun diviseur, facteurs premiers communs |
-| **Favoriten** (favoris) | Toutes les entrées marquées d’une ★ |
+| **Calculer un mot** | Décomposition en lettres, somme, premier ?, facteurs premiers, somme des chiffres, mots de même valeur |
+| **Nombre → mots** | Mots de la liste intégrée ou de la vôtre correspondant à un nombre (± tolérance) |
+| **Suggérer des prénoms** | Somme cible, tolérance, nom de famille, initiale, genre ; recherche dans des listes ou avec l’IA |
+| **Vérifier une liste** | Une entrée par ligne (aussi séparées par `;` ou `,`), avec somme cible et écart en option |
+| **Comparer** | Deux mots : différence, plus grand commun diviseur, facteurs premiers communs |
+| **Favoris** | Toutes les entrées marquées d’une ★ |
 
-**Vos propres listes :** chargez-les via « Wortliste laden … » ou « Eigene Namensliste … » : fichier texte, une entrée par ligne (le texte après un `;` ou une tabulation est ignoré).
+**Vos propres listes :** chargez-les via « Charger une liste de mots … » ou « Liste de prénoms perso … » : fichier texte, une entrée par ligne (le texte après un `;` ou une tabulation est ignoré).
 
 ### Tableaux de résultats
 
@@ -96,7 +93,7 @@ flowchart LR
     D -- retour avec les vraies sommes --> B
 ```
 
-**Marche à suivre :** onglet « Namen vorschlagen » → régler la somme cible → saisir un **souhait** (p. ex. « prénoms féminins français signifiant la force ») → choisir le fournisseur et le modèle → **Mit KI suchen**.
+**Marche à suivre :** onglet « Suggérer des prénoms » → régler la somme cible → saisir un **souhait** (p. ex. « prénoms féminins français signifiant la force ») → choisir le fournisseur et le modèle → **Chercher avec l’IA**.
 
 ### Fournisseurs
 
@@ -112,7 +109,7 @@ flowchart LR
 
 1. Créez un compte gratuit sur [openrouter.ai](https://openrouter.ai) et générez une clé API.
 2. Dans l’application, choisissez le fournisseur **OpenRouter (free)** et saisissez la clé.
-3. Cliquez sur **Modelle laden** – seuls les modèles se terminant par `:free` apparaissent.
+3. Cliquez sur **Charger les modèles** – seuls les modèles se terminant par `:free` apparaissent.
 4. Choisissez un modèle et lancez la recherche.
 
 La sélection de modèles gratuits change souvent ; le modèle d’exemple prédéfini peut avoir disparu. Après le chargement de la liste, des modèles de remplacement sont aussi disponibles pour le changement automatique.
@@ -123,7 +120,7 @@ La sélection de modèles gratuits change souvent ; le modèle d’exemple préd
 
 1. Installez et démarrez Ollama.
 2. Téléchargez un modèle, p. ex. `ollama pull llama3.1`.
-3. Dans l’application, choisissez **Ollama (lokal)** ; laissez le champ de la clé vide.
+3. Dans l’application, choisissez **Ollama (local)** ; laissez le champ de la clé vide.
 
 Tout reste sur votre ordinateur, sans aucun coût.
 </details>
@@ -180,7 +177,7 @@ Programme de bureau : tout se trouve dans votre dossier personnel (`~`) et n’e
 ## 🩺 Dépannage
 
 <details>
-<summary><b>« Keine Verbindung zur API » (pas de connexion)</b></summary>
+<summary><b>« Pas de connexion à l’API »</b></summary>
 
 Vérifiez la connexion Internet. Avec Ollama, le service doit tourner.
 </details>
@@ -194,13 +191,13 @@ La clé est fausse ou n’a pas l’autorisation d’utiliser le modèle.
 <details>
 <summary><b>Erreur 429 (limite atteinte)</b></summary>
 
-Fréquent avec les modèles `:free`. Activez le changement de modèle en cas d’erreur (et cliquez d’abord sur « Modelle laden ») ou réessayez plus tard.
+Fréquent avec les modèles `:free`. Activez le changement de modèle en cas d’erreur (et cliquez d’abord sur « Charger les modèles ») ou réessayez plus tard.
 </details>
 
 <details>
 <summary><b>Aucun résultat</b></summary>
 
-Essayez plus de tours, un peu de tolérance ou un souhait plus large. Une indication dans le champ « Zusatz » peut aussi aider.
+Essayez plus de tours, un peu de tolérance ou un souhait plus large. Une indication dans le champ « Complément » peut aussi aider.
 </details>
 
 <details>

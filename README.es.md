@@ -13,12 +13,9 @@
 
 [Inicio rápido](#-inicio-rápido) · [Funciones](#-funciones) · [Búsqueda con IA](#-búsqueda-de-nombres-con-ia) · [Versión web](#-versión-web) · [Datos](#-datos-y-ajustes) · [Ayuda](#-solución-de-problemas)
 
-<img src="docs/screenshot-hell.png" width="49%" alt="Primosophie, tema claro"> <img src="docs/screenshot-dunkel.png" width="49%" alt="Primosophie, tema oscuro">
+<img src="docs/screenshot-hell-fr.png" width="49%" alt="Primosophie, tema claro"> <img src="docs/screenshot-dunkel-fr.png" width="49%" alt="Primosophie, tema oscuro">
 
 </div>
-
-> [!NOTE]
-> La interfaz de la aplicación está actualmente en alemán; este README está disponible en cuatro idiomas.
 
 ---
 
@@ -47,7 +44,7 @@ python3 primosophie.py
 
 ## 🧮 Cómo se calcula
 
-Cada letra tiene un valor fijo: **A = 1**, después los números primos.
+Cada letra tiene un valor fijo: **A = 1**, después los números primos. Este método funciona **solo en francés**: está pensado para palabras y nombres franceses.
 
 | A | B | C | D | E | F | G | H | I | J | K | L | M |
 |--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
@@ -64,20 +61,20 @@ Anna = A(1) + N(41) + N(41) + A(1) = 84
 Anna Maria = 84 + 117 = 201 = 3 × 67
 ```
 
-Las diéresis se resuelven (ä → ae, ö → oe, ü → ue, ß → ss); se puede desactivar (entonces ä → a, etc.). En «Buchstabenwerte», arriba en la ventana, hay otros dos sistemas: **A=1 … Z=26** y **pitagórico (1–9)**. Al cambiar, se borran los resultados mostrados porque sus sumas ya no coinciden.
+Las diéresis se resuelven (ä → ae, ö → oe, ü → ue, ß → ss); se puede desactivar (entonces ä → a, etc.). En «Valeurs des lettres», arriba en la ventana, hay otros dos sistemas: **A=1 … Z=26** y **pitagórico (1–9)**. Al cambiar, se borran los resultados mostrados porque sus sumas ya no coinciden.
 
 ## 🗂 Las pestañas
 
 | Pestaña | Qué hace |
 |---|---|
-| **Wort berechnen** (calcular palabra) | Desglose por letras, suma, ¿primo?, factores primos, suma de cifras, palabras con el mismo valor |
-| **Zahl → Wörter** (número → palabras) | Palabras de la lista integrada o de la tuya que coinciden con un número (± tolerancia) |
-| **Namen vorschlagen** (proponer nombres) | Suma objetivo, tolerancia, apellido, letra inicial, género; búsqueda en listas o con IA |
-| **Liste prüfen** (comprobar lista) | Una entrada por línea (también separadas por `;` o `,`), opcionalmente con suma objetivo y desviación |
-| **Vergleich** (comparación) | Dos palabras: diferencia, máximo común divisor, factores primos comunes |
-| **Favoriten** (favoritos) | Todas las entradas marcadas con ★ |
+| **Calculer un mot** | Desglose por letras, suma, ¿primo?, factores primos, suma de cifras, palabras con el mismo valor |
+| **Nombre → mots** | Palabras de la lista integrada o de la tuya que coinciden con un número (± tolerancia) |
+| **Suggérer des prénoms** | Suma objetivo, tolerancia, apellido, letra inicial, género; búsqueda en listas o con IA |
+| **Vérifier une liste** | Una entrada por línea (también separadas por `;` o `,`), opcionalmente con suma objetivo y desviación |
+| **Comparer** | Dos palabras: diferencia, máximo común divisor, factores primos comunes |
+| **Favoris** | Todas las entradas marcadas con ★ |
 
-**Tus propias listas:** cárgalas con «Wortliste laden …» o «Eigene Namensliste …»: archivo de texto, una entrada por línea (el texto después de un `;` o tabulador se ignora).
+**Tus propias listas:** cárgalas con «Charger une liste de mots …» o «Liste de prénoms perso …»: archivo de texto, una entrada por línea (el texto después de un `;` o tabulador se ignora).
 
 ### Tablas de resultados
 
@@ -96,7 +93,7 @@ flowchart LR
     D -- respuesta con las sumas reales --> B
 ```
 
-**Cómo hacerlo:** pestaña «Namen vorschlagen» → ajustar la suma objetivo → escribir un **deseo** (p. ej. «nombres femeninos franceses con el significado de fuerza») → elegir proveedor y modelo → **Mit KI suchen**.
+**Cómo hacerlo:** pestaña «Suggérer des prénoms» → ajustar la suma objetivo → escribir un **deseo** (p. ej. «nombres femeninos franceses con el significado de fuerza») → elegir proveedor y modelo → **Chercher avec l’IA**.
 
 ### Proveedores
 
@@ -112,7 +109,7 @@ flowchart LR
 
 1. Crea una cuenta gratuita en [openrouter.ai](https://openrouter.ai) y genera una clave API.
 2. En la aplicación, elige el proveedor **OpenRouter (free)** e introduce la clave.
-3. Pulsa **Modelle laden**: solo aparecen modelos que terminan en `:free`.
+3. Pulsa **Charger les modèles**: solo aparecen modelos que terminan en `:free`.
 4. Elige un modelo y busca.
 
 La oferta de modelos gratuitos cambia a menudo; el modelo de ejemplo predefinido puede haber desaparecido. Tras cargar la lista también hay modelos de reserva para el cambio automático.
@@ -123,7 +120,7 @@ La oferta de modelos gratuitos cambia a menudo; el modelo de ejemplo predefinido
 
 1. Instala e inicia Ollama.
 2. Descarga un modelo, p. ej. `ollama pull llama3.1`.
-3. En la aplicación elige **Ollama (lokal)**; deja vacío el campo de la clave.
+3. En la aplicación elige **Ollama (local)**; deja vacío el campo de la clave.
 
 Todo se queda en tu ordenador y no cuesta nada.
 </details>
@@ -180,7 +177,7 @@ Programa de escritorio: todo se guarda en tu carpeta personal (`~`) y solo lo pu
 ## 🩺 Solución de problemas
 
 <details>
-<summary><b>«Keine Verbindung zur API» (sin conexión)</b></summary>
+<summary><b>« Pas de connexion à l’API »</b></summary>
 
 Comprueba tu conexión a Internet. Con Ollama, el servicio debe estar en marcha.
 </details>
@@ -194,13 +191,13 @@ La clave es incorrecta o no tiene permiso para usar el modelo.
 <details>
 <summary><b>Error 429 (límite alcanzado)</b></summary>
 
-Frecuente con modelos `:free`. Activa el cambio a otro modelo en caso de error (y pulsa antes «Modelle laden») o inténtalo más tarde.
+Frecuente con modelos `:free`. Activa el cambio a otro modelo en caso de error (y pulsa antes «Charger les modèles») o inténtalo más tarde.
 </details>
 
 <details>
 <summary><b>Sin resultados</b></summary>
 
-Prueba más rondas, algo de tolerancia o un deseo más amplio. Una indicación en el campo «Zusatz» también puede ayudar.
+Prueba más rondas, algo de tolerancia o un deseo más amplio. Una indicación en el campo «Complément» también puede ayudar.
 </details>
 
 <details>
