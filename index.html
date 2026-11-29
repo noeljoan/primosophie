@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -49,7 +49,6 @@ tr:hover td{background:var(--hi)}
 <header>
 <h1>🔢 Primosophie</h1>
 <div class="ctl">
-<select id="lg" data-a="lgl"><option value="de">Deutsch</option><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option></select>
 <select id="sys" data-a="sysl"></select>
 <label><input type="checkbox" id="ae" checked> <span data-i="ae"></span></label>
 <label class="m"><span data-i="own"></span> <input type="file" id="lf" accept=".txt,.csv"></label>
@@ -102,42 +101,8 @@ tr:hover td{background:var(--hi)}
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(_){return d}},sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}};
 
-// ---- Übersetzungen: DE, EN, FR, ES (Platzhalter {0}, {1} … werden von tr() ersetzt)
+// ---- Texte (nur Französisch) (Platzhalter {0}, {1} … werden von tr() ersetzt)
 const L={
-de:{sysl:"Buchstabenwerte",sys_p:"Primosophie (A=1, dann Primzahlen)",sys_e:"Einfach (A=1 … Z=26)",sys_y:"Pythagoreisch (1–9)",ae:"Umlaute auflösen",own:"Eigene Liste:",ownN:"Eigene Einträge: {0}",theme:"Hell/Dunkel wechseln",lgl:"Sprache",
-tab0:"Wort berechnen",tab1:"Zahl → Wörter",tab2:"Namen vorschlagen",tab3:"Liste prüfen",tab4:"Vergleich",tab5:"Favoriten",
-wordname:"Wort oder Name",calc:"Berechnen",num:"Zahl",tol:"Toleranz ±",findw:"Wörter suchen",target:"Zielsumme",surname:"Nachname (Summe gilt dann für Vor- und Nachname)",startsw:"Beginnt mit",gender:"Geschlecht",gall:"alle",gf:"weiblich",gm:"männlich",findn:"Namen suchen",
-aih:"KI-Vorschläge",wish:"Wunsch",wishph:"z. B. französische Mädchennamen mit der Bedeutung Stärke",extra:"Zusatz",prov:"Anbieter",model:"Modell",ownmodelid:"Eigene Modell-ID",ownmodel:"Eigenes Modell …",loadm:"Modelle laden",key:"API-Schlüssel",rounds:"Runden",savekey:"Schlüssel in diesem Browser speichern (unverschlüsselt)",aigo:"Mit KI suchen",cancel:"Abbrechen",
-listhint:"Ein Wort oder Name pro Zeile, auch mit ; oder , getrennt.",targetopt:"Zielsumme (optional)",check:"Prüfen",worda:"Wort A",wordb:"Wort B",cmp:"Vergleichen",favhint:"Mit ★ markierte Einträge, gespeichert in diesem Browser.",
-nohits:"Keine Treffer. Toleranz erhöhen oder eine eigene Liste laden.",copy:"Kopieren",entries:"Einträge: {0}",copied:"kopiert",
-c_name:"Name",c_sum:"Summe",c_fac:"Primfaktoren",c_entry:"Eintrag",c_dev:"Abweichung",c_mean:"Bedeutung",c_devt:"Abw. vom Ziel",c_isp:"Primzahl?",c_qs:"Quersumme",yes:"ja",no:"nein",
-enterword:"Bitte ein Wort oder einen Namen eingeben.",value:"Wert",prime_l:"Primzahl",notprime_l:"keine Primzahl",singlew:"Einzelne Wörter",samew:"Wörter mit gleichem Wert",none_in_list:"keine in der Liste",enterint:"Bitte eine ganze Zahl eingeben.",numinfo:"{0}: {1}; Primfaktoren {2}; Quersumme {3}",hitsfor:"Treffer für {1}: {0}",listdone:"Berechnete Einträge: {0}",listskip:", ohne Buchstaben übersprungen: {0}",
-twowords:"Bitte zwei Wörter eingeben.",equal:"Gleicher Wert: die Wörter sind primosophisch äquivalent.",diffsum:"Differenz {0}, Summe {1}",gcd:"Größter gemeinsamer Teiler: {0} ({1})",nogcd:"Keine gemeinsamen Primfaktoren.",commonf:"Gemeinsame Primfaktoren: {0}",
-kai_target:"Bitte eine ganze Zahl als Zielsumme eingeben.",kai_small:"Die Zielsumme ist kleiner als der Wert des Nachnamens.",kai_need:"Bitte API-Schlüssel und Modell angeben.",kai_wait:"Runde {0}/{1}: warte auf die KI ({2}) …",kai_switch:"{0} nicht nutzbar ({1}) – wechsle zu {2} …",kai_nolist:"keine brauchbare Liste",kai_done:"KI-Treffer: {0} (Summen vom Programm geprüft)",kai_abort:"Abgebrochen – Treffer aus den fertigen Runden: {0}",
-kai_cors:" – keine Verbindung oder vom Browser blockiert (CORS). Bei Ollama den Dienst mit OLLAMA_ORIGINS=* starten.",kai_cors2:" – keine Verbindung oder vom Browser blockiert (CORS).",apierr:"API-Fehler",unknown:"unbekannt",loadingm:"Lade Modellliste …",nomodels:"Keine Modelle gefunden",nmodels:"Modelle geladen: {0}",
-ksys:"Du bist ein präziser Assistent für die Suche nach Vornamen. Antworte ausschließlich mit einem JSON-Array.",
-p1:"Jeder Buchstabe hat einen festen Zahlenwert ({0}): {1}.",p2:"Der Wert eines Namens ist die Summe seiner Buchstabenwerte.",p3:"Gesucht werden Vornamen. Wunsch: {0}.",p3none:"keine besonderen Vorgaben",
-p4:"Der Nachname „{0}“ hat den Wert {1}. Die Gesamtsumme soll {2}{3} sein, der Vorname allein also {4}{3}.",p4b:"Der Vorname soll den Wert {0}{1} haben.",ptol:" (Toleranz ±{0})",p5:"Der Name soll mit „{0}“ beginnen.",
-p6:"Bisherige Versuche mit der vom Programm exakt berechneten Vornamenssumme (nicht wiederholen, aber daraus lernen: ähnliche Namen mit einem Buchstaben mehr oder weniger können die Zielsumme treffen):",p7:"Zusätzliche Vorgabe des Nutzers: {0}",
-p8:'Nenne {0} neue, real existierende Vornamen als JSON-Array: [{"name": "...", "bedeutung": "sehr kurz"}]. Rechne die Summe möglichst selbst nach; das Programm prüft sie noch einmal.'},
-
-en:{sysl:"Letter values",sys_p:"Primosophie (A=1, then primes)",sys_e:"Simple (A=1 … Z=26)",sys_y:"Pythagorean (1–9)",ae:"Expand umlauts (ä → ae)",own:"Own list:",ownN:"Custom entries: {0}",theme:"Toggle light/dark",lgl:"Language",
-tab0:"Calculate word",tab1:"Number → words",tab2:"Suggest names",tab3:"Check list",tab4:"Compare",tab5:"Favorites",
-wordname:"Word or name",calc:"Calculate",num:"Number",tol:"Tolerance ±",findw:"Find words",target:"Target sum",surname:"Surname (the sum then applies to first name and surname)",startsw:"Starts with",gender:"Gender",gall:"all",gf:"female",gm:"male",findn:"Find names",
-aih:"AI suggestions",wish:"Wish",wishph:"e.g. French girls' names meaning strength",extra:"Extra",prov:"Provider",model:"Model",ownmodelid:"Custom model ID",ownmodel:"Custom model …",loadm:"Load models",key:"API key",rounds:"Rounds",savekey:"Save key in this browser (unencrypted)",aigo:"Search with AI",cancel:"Cancel",
-listhint:"One word or name per line; ; or , also work as separators.",targetopt:"Target sum (optional)",check:"Check",worda:"Word A",wordb:"Word B",cmp:"Compare",favhint:"Entries marked with ★, saved in this browser.",
-nohits:"No matches. Increase the tolerance or load your own list.",copy:"Copy",entries:"Entries: {0}",copied:"copied",
-c_name:"Name",c_sum:"Sum",c_fac:"Prime factors",c_entry:"Entry",c_dev:"Deviation",c_mean:"Meaning",c_devt:"Dev. from target",c_isp:"Prime?",c_qs:"Digit sum",yes:"yes",no:"no",
-enterword:"Please enter a word or a name.",value:"Value",prime_l:"prime number",notprime_l:"not a prime number",singlew:"Individual words",samew:"Words with the same value",none_in_list:"none in the list",enterint:"Please enter a whole number.",numinfo:"{0}: {1}; prime factors {2}; digit sum {3}",hitsfor:"Matches for {1}: {0}",listdone:"Entries calculated: {0}",listskip:", skipped (no letters): {0}",
-twowords:"Please enter two words.",equal:"Same value: the words are primosophically equivalent.",diffsum:"Difference {0}, sum {1}",gcd:"Greatest common divisor: {0} ({1})",nogcd:"No common prime factors.",commonf:"Common prime factors: {0}",
-kai_target:"Please enter a whole number as the target sum.",kai_small:"The target sum is smaller than the value of the surname.",kai_need:"Please enter an API key and a model.",kai_wait:"Round {0}/{1}: waiting for the AI ({2}) …",kai_switch:"{0} unusable ({1}) – switching to {2} …",kai_nolist:"no usable list",kai_done:"AI matches: {0} (sums verified by the program)",kai_abort:"Cancelled – matches from the completed rounds: {0}",
-kai_cors:" – no connection or blocked by the browser (CORS). For Ollama, start the service with OLLAMA_ORIGINS=*.",kai_cors2:" – no connection or blocked by the browser (CORS).",apierr:"API error",unknown:"unknown",loadingm:"Loading model list …",nomodels:"No models found",nmodels:"Models loaded: {0}",
-ksys:"You are a precise assistant for finding first names. Reply only with a JSON array.",
-p1:"Every letter has a fixed numeric value ({0}): {1}.",p2:"The value of a name is the sum of its letter values.",p3:"We are looking for first names. Wish: {0}.",p3none:"no particular requirements",
-p4:"The surname “{0}” has the value {1}. The total sum should be {2}{3}, so the first name alone should be {4}{3}.",p4b:"The first name should have the value {0}{1}.",ptol:" (tolerance ±{0})",p5:"The name should start with “{0}”.",
-p6:"Previous attempts with the first-name sum calculated exactly by the program (do not repeat them, but learn from them: similar names with one letter more or fewer may hit the target sum):",p7:"Additional requirement from the user: {0}",
-p8:'Name {0} new, real first names as a JSON array: [{"name": "...", "meaning": "very short"}]. Calculate the sum yourself if possible; the program will verify it again.'},
-
 fr:{sysl:"Valeurs des lettres",sys_p:"Primosophie (A=1, puis nombres premiers)",sys_e:"Simple (A=1 … Z=26)",sys_y:"Pythagoricien (1–9)",ae:"Décomposer les trémas (ä → ae)",own:"Liste perso :",ownN:"Entrées perso : {0}",theme:"Basculer clair/sombre",lgl:"Langue",
 tab0:"Calculer un mot",tab1:"Nombre → mots",tab2:"Suggérer des prénoms",tab3:"Vérifier une liste",tab4:"Comparer",tab5:"Favoris",
 wordname:"Mot ou nom",calc:"Calculer",num:"Nombre",tol:"Tolérance ±",findw:"Chercher des mots",target:"Somme cible",surname:"Nom de famille (la somme vaut alors pour prénom et nom)",startsw:"Commence par",gender:"Genre",gall:"tous",gf:"féminin",gm:"masculin",findn:"Chercher des prénoms",
@@ -153,28 +118,11 @@ ksys:"Tu es un assistant précis pour la recherche de prénoms. Réponds uniquem
 p1:"Chaque lettre a une valeur numérique fixe ({0}) : {1}.",p2:"La valeur d'un nom est la somme des valeurs de ses lettres.",p3:"On cherche des prénoms. Souhait : {0}.",p3none:"aucune exigence particulière",
 p4:"Le nom de famille « {0} » a la valeur {1}. La somme totale doit être {2}{3}, donc le prénom seul {4}{3}.",p4b:"Le prénom doit avoir la valeur {0}{1}.",ptol:" (tolérance ±{0})",p5:"Le nom doit commencer par « {0} ».",
 p6:"Essais précédents avec la somme du prénom calculée exactement par le programme (ne pas les répéter, mais en tirer des enseignements : des prénoms proches avec une lettre de plus ou de moins peuvent atteindre la somme cible) :",p7:"Exigence supplémentaire de l'utilisateur : {0}",
-p8:'Donne {0} nouveaux prénoms réellement existants sous forme de tableau JSON : [{"name": "...", "signification": "très courte"}]. Calcule toi-même la somme si possible ; le programme la vérifiera encore.'},
-
-es:{sysl:"Valores de las letras",sys_p:"Primosophie (A=1, luego números primos)",sys_e:"Simple (A=1 … Z=26)",sys_y:"Pitagórico (1–9)",ae:"Descomponer diéresis (ä → ae)",own:"Lista propia:",ownN:"Entradas propias: {0}",theme:"Cambiar claro/oscuro",lgl:"Idioma",
-tab0:"Calcular palabra",tab1:"Número → palabras",tab2:"Sugerir nombres",tab3:"Revisar lista",tab4:"Comparar",tab5:"Favoritos",
-wordname:"Palabra o nombre",calc:"Calcular",num:"Número",tol:"Tolerancia ±",findw:"Buscar palabras",target:"Suma objetivo",surname:"Apellido (la suma vale entonces para nombre y apellido)",startsw:"Empieza por",gender:"Género",gall:"todos",gf:"femenino",gm:"masculino",findn:"Buscar nombres",
-aih:"Sugerencias de la IA",wish:"Deseo",wishph:"p. ej. nombres femeninos franceses que signifiquen fuerza",extra:"Adicional",prov:"Proveedor",model:"Modelo",ownmodelid:"ID de modelo propio",ownmodel:"Modelo propio …",loadm:"Cargar modelos",key:"Clave API",rounds:"Rondas",savekey:"Guardar la clave en este navegador (sin cifrar)",aigo:"Buscar con IA",cancel:"Cancelar",
-listhint:"Una palabra o nombre por línea, también separados por ; o ,.",targetopt:"Suma objetivo (opcional)",check:"Comprobar",worda:"Palabra A",wordb:"Palabra B",cmp:"Comparar",favhint:"Entradas marcadas con ★, guardadas en este navegador.",
-nohits:"Sin resultados. Aumenta la tolerancia o carga una lista propia.",copy:"Copiar",entries:"Entradas: {0}",copied:"copiado",
-c_name:"Nombre",c_sum:"Suma",c_fac:"Factores primos",c_entry:"Entrada",c_dev:"Desviación",c_mean:"Significado",c_devt:"Desv. del objetivo",c_isp:"¿Primo?",c_qs:"Suma de dígitos",yes:"sí",no:"no",
-enterword:"Introduce una palabra o un nombre.",value:"Valor",prime_l:"número primo",notprime_l:"no es un número primo",singlew:"Palabras sueltas",samew:"Palabras con el mismo valor",none_in_list:"ninguna en la lista",enterint:"Introduce un número entero.",numinfo:"{0}: {1}; factores primos {2}; suma de dígitos {3}",hitsfor:"Resultados para {1}: {0}",listdone:"Entradas calculadas: {0}",listskip:", omitidas (sin letras): {0}",
-twowords:"Introduce dos palabras.",equal:"Mismo valor: las palabras son primosóficamente equivalentes.",diffsum:"Diferencia {0}, suma {1}",gcd:"Máximo común divisor: {0} ({1})",nogcd:"Sin factores primos comunes.",commonf:"Factores primos comunes: {0}",
-kai_target:"Introduce un número entero como suma objetivo.",kai_small:"La suma objetivo es menor que el valor del apellido.",kai_need:"Indica una clave API y un modelo.",kai_wait:"Ronda {0}/{1}: esperando a la IA ({2}) …",kai_switch:"{0} no utilizable ({1}) – cambiando a {2} …",kai_nolist:"ninguna lista utilizable",kai_done:"Resultados de la IA: {0} (sumas verificadas por el programa)",kai_abort:"Cancelado – resultados de las rondas completadas: {0}",
-kai_cors:" – sin conexión o bloqueado por el navegador (CORS). Con Ollama, inicia el servicio con OLLAMA_ORIGINS=*.",kai_cors2:" – sin conexión o bloqueado por el navegador (CORS).",apierr:"Error de API",unknown:"desconocido",loadingm:"Cargando lista de modelos …",nomodels:"No se encontraron modelos",nmodels:"Modelos cargados: {0}",
-ksys:"Eres un asistente preciso para buscar nombres de pila. Responde únicamente con un array JSON.",
-p1:"Cada letra tiene un valor numérico fijo ({0}): {1}.",p2:"El valor de un nombre es la suma de los valores de sus letras.",p3:"Se buscan nombres de pila. Deseo: {0}.",p3none:"sin requisitos especiales",
-p4:"El apellido «{0}» tiene el valor {1}. La suma total debe ser {2}{3}, por tanto el nombre solo {4}{3}.",p4b:"El nombre debe tener el valor {0}{1}.",ptol:" (tolerancia ±{0})",p5:"El nombre debe empezar por «{0}».",
-p6:"Intentos anteriores con la suma del nombre calculada exactamente por el programa (no los repitas, pero aprende de ellos: nombres parecidos con una letra más o menos pueden alcanzar la suma objetivo):",p7:"Requisito adicional del usuario: {0}",
-p8:'Indica {0} nombres de pila nuevos y realmente existentes como array JSON: [{"name": "...", "significado": "muy breve"}]. Calcula tú mismo la suma si es posible; el programa la verificará de nuevo.'}
+p8:'Donne {0} nouveaux prénoms français réellement existants sous forme de tableau JSON : [{"name": "...", "signification": "très courte"}]. Calcule toi-même la somme si possible ; le programme la vérifiera encore.'}
 };
 const pr=ld("pp-pref",{});
-let lang=L[pr.lg]?pr.lg:(L[(navigator.language||"").slice(0,2).toLowerCase()]?(navigator.language||"").slice(0,2).toLowerCase():"de");
-const tr=(k,...a)=>(L[lang][k]??L.de[k]??k).replace(/\{(\d+)\}/g,(_,i)=>a[i]),cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
+const lang="fr"; // Oberfläche nur auf Französisch
+const tr=(k,...a)=>(L.fr[k]??k).replace(/\{(\d+)\}/g,(_,i)=>a[i]),cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
 
 const SYS={p:[1,2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97],e:[...Array(26).keys()].map(i=>i+1),y:[...Array(26).keys()].map(i=>i%9+1)};
 let sysK="p",T=SYS.p,custom=[],curTab=0;
@@ -233,20 +181,19 @@ const save=()=>sv("pp-pref",{sys:sysK,ae:$("#ae").checked,th:document.documentEl
 function reset(){["wo","vo"].forEach(i=>$("#"+i).innerHTML="");["zv","nv","lv"].forEach(i=>{$("#"+i)._c=null;$("#"+i).innerHTML=""});["zi","ls","ns"].forEach(i=>$("#"+i).textContent="");if(!kab)$("#kst").textContent="";favs()}
 $("#sys").onchange=()=>{sysK=$("#sys").value;T=SYS[sysK];reset();save()};
 $("#ae").onchange=save;
-$("#lg").onchange=()=>{lang=$("#lg").value;apply();save()};
 $("#th").onclick=()=>{const d=document.documentElement,cur=d.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");d.dataset.theme=cur=="dark"?"light":"dark";save()};
 const clText=()=>$("#cl").textContent=custom.length?tr("ownN",custom.length):"";
 $("#lf").onchange=async e=>{const f=e.target.files[0];if(!f)return;custom=(await f.text()).split(/\r?\n/).map(z=>z.split(/[;\t]/)[0].trim()).filter(Boolean);clText()};
 document.addEventListener("keydown",e=>{if(e.key=="Enter"&&e.target.tagName=="INPUT"){const b=e.target.closest("section")?.querySelector("button.go");b&&b.click()}});
 // Sprache anwenden: alle statischen Texte, Tabs, Auswahllisten; Ergebnisse werden zurückgesetzt
-function apply(){document.documentElement.lang=lang;$("#lg").value=lang;
+function apply(){document.documentElement.lang=lang;
 document.querySelectorAll("[data-i]").forEach(e=>e.textContent=tr(e.dataset.i));
 document.querySelectorAll("[data-p]").forEach(e=>e.placeholder=tr(e.dataset.p));
 document.querySelectorAll("[data-ti]").forEach(e=>e.title=tr(e.dataset.ti));
 document.querySelectorAll("[data-a]").forEach(e=>e.setAttribute("aria-label",tr(e.dataset.a)));
 sysOpts();nav();kdl(getM());clText();reset();tab(curTab)}
 // ---- KI-Suche: nur in der lokal geöffneten Datei, dort darf der Browser andere Server ansprechen
-const PROV={"Claude (Anthropic)":{b:"https://api.anthropic.com/v1",m:["claude-sonnet-5-5","claude-opus-5-5","claude-haiku-5-5"]},"OpenAI":{b:"https://api.openai.com/v1",m:["gpt-6.2-astra","gpt-6.2-sol","gpt-6-luna"]},"OpenRouter (free)":{b:"https://openrouter.ai/api/v1",m:["meta-llama/llama-3.3-70b-instruct:free"]},"Ollama (lokal)":{b:"http://localhost:11434/v1",m:["llama3.1"],nk:1}};
+const PROV={"Claude (Anthropic)":{b:"https://api.anthropic.com/v1",m:["claude-sonnet-5-5","claude-opus-5-5","claude-haiku-5-5"]},"OpenAI":{b:"https://api.openai.com/v1",m:["gpt-6.2-astra","gpt-6.2-sol","gpt-6-luna"]},"OpenRouter (free)":{b:"https://openrouter.ai/api/v1",m:["meta-llama/llama-3.3-70b-instruct:free"]},"Ollama (local)":{b:"http://localhost:11434/v1",m:["llama3.1"],nk:1}};
 const KS=ld("pp-ki",{}),KM={};let kcur,kab=null;
 const kst=t=>$("#kst").textContent=t;
 const hdr=(p,k)=>{const h={"content-type":"application/json"};if(p[0]=="C"){h["x-api-key"]=k;h["anthropic-version"]="2023-06-01";h["anthropic-dangerous-direct-browser-access"]="true"}else if(k)h.Authorization="Bearer "+k;return h};

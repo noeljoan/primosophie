@@ -2,52 +2,52 @@
 
 # 🔢 Primosophie
 
-**Turn words and names into numbers – and find the names that fit any number.**
+**Transformez des mots et des prénoms en nombres – et trouvez les prénoms qui correspondent à n’importe quel nombre.**
 
 ![Python](https://img.shields.io/badge/Python-3.8%2B-3776AB?logo=python&logoColor=white)
 ![GUI](https://img.shields.io/badge/GUI-tkinter-informational)
-![Dependencies](https://img.shields.io/badge/dependencies-none-brightgreen)
-![AI](https://img.shields.io/badge/AI-Claude%20%C2%B7%20OpenAI%20%C2%B7%20OpenRouter%20%C2%B7%20Ollama-8A2BE2)
+![Dépendances](https://img.shields.io/badge/d%C3%A9pendances-aucune-brightgreen)
+![IA](https://img.shields.io/badge/IA-Claude%20%C2%B7%20OpenAI%20%C2%B7%20OpenRouter%20%C2%B7%20Ollama-8A2BE2)
 
-**English** · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md)
+[English](README.md) · [Deutsch](README.de.md) · **Français** · [Español](README.es.md)
 
-[Quick start](#-quick-start) · [Features](#-features) · [AI search](#-ai-name-search) · [Web version](#-web-version) · [Data](#-data--settings) · [Help](#-troubleshooting)
+[Démarrage rapide](#-démarrage-rapide) · [Fonctionnalités](#-fonctionnalités) · [Recherche IA](#-recherche-de-prénoms-par-ia) · [Version web](#-version-web) · [Données](#-données-et-paramètres) · [Aide](#-dépannage)
 
-<img src="docs/screenshot-hell.png" width="49%" alt="Primosophie, light theme"> <img src="docs/screenshot-dunkel.png" width="49%" alt="Primosophie, dark theme">
+<img src="docs/screenshot-hell.png" width="49%" alt="Primosophie, thème clair"> <img src="docs/screenshot-dunkel.png" width="49%" alt="Primosophie, thème sombre">
 
 </div>
 
 > [!NOTE]
-> The interface of the app is currently in German; this README is available in four languages.
+> L’interface de l’application est actuellement en allemand ; ce README est disponible en quatre langues.
 
 ---
 
-## ✨ Features
+## ✨ Fonctionnalités
 
 | | |
 |---|---|
-| 🧮 **Calculate** | Value, prime factors, digit sum and words with the same value |
-| 🔎 **Number → words** | Words that match a number, optionally with a tolerance |
-| 👶 **Find names** | From lists or with **AI** for a target sum, optionally with a surname |
-| 📋 **Check lists** | Many entries at once, also from a file |
-| ⭐ **Favorites** | Double-click to mark, saved permanently |
-| 📤 **Export** | CSV (Excel) and TXT, copy to clipboard |
-| 🌙 **Comfort** | Dark mode, font size, selectable letter values |
-| 🔐 **Keys** | API key optionally stored in the system keychain |
-| 🌐 **Web** | Also available as a single HTML page |
+| 🧮 **Calculer** | Valeur, facteurs premiers, somme des chiffres et mots de même valeur |
+| 🔎 **Nombre → mots** | Mots correspondant à un nombre, avec tolérance possible |
+| 👶 **Trouver des prénoms** | Dans des listes ou avec l’**IA** pour une somme cible, avec nom de famille en option |
+| 📋 **Vérifier des listes** | Beaucoup d’entrées d’un coup, aussi depuis un fichier |
+| ⭐ **Favoris** | Double-clic pour marquer, enregistrés durablement |
+| 📤 **Export** | CSV (Excel) et TXT, copie dans le presse-papiers |
+| 🌙 **Confort** | Mode sombre, taille de police, valeurs des lettres au choix |
+| 🔐 **Clés** | Clé API stockée en option dans le trousseau du système |
+| 🌐 **Web** | Aussi disponible sous forme de page HTML unique |
 
-## 🚀 Quick start
+## 🚀 Démarrage rapide
 
 ```bash
 python3 primosophie.py
 ```
 
-- **Python 3.8+** with tkinter (usually included on Windows and macOS; Linux: `sudo apt install python3-tk`)
-- **No further packages needed.** Optional: `pip install keyring` for secure key storage.
+- **Python 3.8+** avec tkinter (en général inclus sous Windows et macOS ; Linux : `sudo apt install python3-tk`)
+- **Aucun autre paquet nécessaire.** En option : `pip install keyring` pour un stockage sécurisé de la clé.
 
-## 🧮 How it is calculated
+## 🧮 Méthode de calcul
 
-Every letter has a fixed value: **A = 1**, then the prime numbers.
+Chaque lettre a une valeur fixe : **A = 1**, puis les nombres premiers.
 
 | A | B | C | D | E | F | G | H | I | J | K | L | M |
 |--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
@@ -57,169 +57,169 @@ Every letter has a fixed value: **A = 1**, then the prime numbers.
 |--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
 | 41 | 43 | 47 | 53 | 59 | 61 | 67 | 71 | 73 | 79 | 83 | 89 | 97 |
 
-The value of a word is the sum of its letters:
+La valeur d’un mot est la somme de ses lettres :
 
 ```
 Anna = A(1) + N(41) + N(41) + A(1) = 84
 Anna Maria = 84 + 117 = 201 = 3 × 67
 ```
 
-Umlauts are resolved (ä → ae, ö → oe, ü → ue, ß → ss); this can be switched off (then ä → a etc.). Two more systems are available under "Buchstabenwerte" at the top of the window: **A=1 … Z=26** and **Pythagorean (1–9)**. Switching clears the displayed results because their sums no longer match.
+Les trémas sont résolus (ä → ae, ö → oe, ü → ue, ß → ss) ; on peut le désactiver (alors ä → a, etc.). Sous « Buchstabenwerte », en haut de la fenêtre, deux autres systèmes sont disponibles : **A=1 … Z=26** et **pythagoricien (1–9)**. Le changement efface les résultats affichés, car leurs sommes ne correspondent plus.
 
-## 🗂 The tabs
+## 🗂 Les onglets
 
-| Tab | What it does |
+| Onglet | Fonction |
 |---|---|
-| **Wort berechnen** (calculate word) | Letter breakdown, sum, prime?, prime factors, digit sum, words with the same value |
-| **Zahl → Wörter** (number → words) | Words from the built-in or your own list that match a number (± tolerance) |
-| **Namen vorschlagen** (suggest names) | Target sum, tolerance, surname, first letter, gender; search in lists or with AI |
-| **Liste prüfen** (check list) | One entry per line (also separated by `;` or `,`), optionally with target sum and deviation |
-| **Vergleich** (compare) | Two words: difference, greatest common divisor, shared prime factors |
-| **Favoriten** (favorites) | All entries marked with ★ |
+| **Wort berechnen** (calculer un mot) | Décomposition en lettres, somme, premier ?, facteurs premiers, somme des chiffres, mots de même valeur |
+| **Zahl → Wörter** (nombre → mots) | Mots de la liste intégrée ou de la vôtre correspondant à un nombre (± tolérance) |
+| **Namen vorschlagen** (proposer des prénoms) | Somme cible, tolérance, nom de famille, initiale, genre ; recherche dans des listes ou avec l’IA |
+| **Liste prüfen** (vérifier une liste) | Une entrée par ligne (aussi séparées par `;` ou `,`), avec somme cible et écart en option |
+| **Vergleich** (comparaison) | Deux mots : différence, plus grand commun diviseur, facteurs premiers communs |
+| **Favoriten** (favoris) | Toutes les entrées marquées d’une ★ |
 
-**Your own lists:** load them via "Wortliste laden …" or "Eigene Namensliste …": a text file with one entry per line (text after a `;` or tab is ignored).
+**Vos propres listes :** chargez-les via « Wortliste laden … » ou « Eigene Namensliste … » : fichier texte, une entrée par ligne (le texte après un `;` ou une tabulation est ignoré).
 
-### Result tables
+### Tableaux de résultats
 
-Same everywhere: **click a column header** to sort, **filter** above the results, **double-click** to set a favorite, **copy** and **export** (CSV with semicolon for Excel, or TXT).
+Identiques partout : **cliquez sur l’en-tête d’une colonne** pour trier, **filtre** au-dessus des résultats, **double-clic** pour définir un favori, **copier** et **exporter** (CSV avec point-virgule pour Excel, ou TXT).
 
-## 🤖 AI name search
+## 🤖 Recherche de prénoms par IA
 
-The AI **only proposes candidates**; the program does all the math. After every round the AI gets the real sums back and can improve its guesses.
+L’IA **ne fait que proposer des candidats** ; tous les calculs sont faits par le programme. Après chaque tour, l’IA reçoit les vraies sommes et peut affiner ses propositions.
 
 ```mermaid
 flowchart LR
-    A[Wish and target sum] --> B[AI proposes names]
-    B --> C[Program calculates the sums]
-    C --> D{Hits?}
-    D -- yes --> E[Shown in the table]
-    D -- feedback with real sums --> B
+    A[Souhait et somme cible] --> B[L’IA propose des prénoms]
+    B --> C[Le programme calcule les sommes]
+    C --> D{Résultats ?}
+    D -- oui --> E[Affichage dans le tableau]
+    D -- retour avec les vraies sommes --> B
 ```
 
-**How to:** tab "Namen vorschlagen" → set the target sum → enter a **wish** (e.g. "French girl names meaning strength") → choose provider and model → **Mit KI suchen**.
+**Marche à suivre :** onglet « Namen vorschlagen » → régler la somme cible → saisir un **souhait** (p. ex. « prénoms féminins français signifiant la force ») → choisir le fournisseur et le modèle → **Mit KI suchen**.
 
-### Providers
+### Fournisseurs
 
-| Provider | Cost | Key (environment variable) |
+| Fournisseur | Coût | Clé (variable d’environnement) |
 |---|---|---|
-| **Claude** (Anthropic) | paid | `ANTHROPIC_API_KEY` |
-| **OpenAI** | paid | `OPENAI_API_KEY` |
-| **OpenRouter (free)** | free (`:free` models, rate-limited) | `OPENROUTER_API_KEY` |
-| **Ollama (local)** | free, runs on your own computer | none needed |
+| **Claude** (Anthropic) | payant | `ANTHROPIC_API_KEY` |
+| **OpenAI** | payant | `OPENAI_API_KEY` |
+| **OpenRouter (free)** | gratuit (modèles `:free`, avec limites) | `OPENROUTER_API_KEY` |
+| **Ollama (local)** | gratuit, tourne sur votre ordinateur | aucune |
 
 <details>
-<summary><b>🆓 Start for free: OpenRouter</b></summary>
+<summary><b>🆓 Démarrer gratuitement : OpenRouter</b></summary>
 
-1. Create a free account at [openrouter.ai](https://openrouter.ai) and generate an API key.
-2. In the app, choose the provider **OpenRouter (free)** and enter the key.
-3. Click **Modelle laden** – only models ending in `:free` are listed.
-4. Pick a model and search.
+1. Créez un compte gratuit sur [openrouter.ai](https://openrouter.ai) et générez une clé API.
+2. Dans l’application, choisissez le fournisseur **OpenRouter (free)** et saisissez la clé.
+3. Cliquez sur **Modelle laden** – seuls les modèles se terminant par `:free` apparaissent.
+4. Choisissez un modèle et lancez la recherche.
 
-The selection of free models changes often; the preset example model may be gone. After loading the list, replacement models for the automatic switch are available too.
+La sélection de modèles gratuits change souvent ; le modèle d’exemple prédéfini peut avoir disparu. Après le chargement de la liste, des modèles de remplacement sont aussi disponibles pour le changement automatique.
 </details>
 
 <details>
-<summary><b>💻 Fully local: Ollama</b></summary>
+<summary><b>💻 Entièrement en local : Ollama</b></summary>
 
-1. Install and start Ollama.
-2. Pull a model, e.g. `ollama pull llama3.1`.
-3. In the app choose **Ollama (lokal)**; leave the key field empty.
+1. Installez et démarrez Ollama.
+2. Téléchargez un modèle, p. ex. `ollama pull llama3.1`.
+3. Dans l’application, choisissez **Ollama (lokal)** ; laissez le champ de la clé vide.
 
-Everything stays on your computer and costs nothing.
+Tout reste sur votre ordinateur, sans aucun coût.
 </details>
 
-### Handy while searching
+### Pratique pendant la recherche
 
 | | |
 |---|---|
-| ⏹ **Cancel** | Stops immediately; hits from finished rounds stay |
-| 📶 **Progress** | Bar per round, plus a note on the maximum number of requests |
-| 🔁 **Model switch** | On rate limit, outage, timeout or unusable answer the program automatically tries further models (OpenRouter/Ollama). It does not switch on a wrong key. |
-| 🧠 **Cache** | Earlier suggestions for the same wish are checked instantly against a new target sum, without a request |
-| ✍️ **Extra** | Free text for the AI, e.g. "only rare names" |
-| 🕘 **History** | The last 50 searches; reuse or restart them |
+| ⏹ **Annuler** | S’arrête immédiatement ; les résultats des tours terminés restent affichés |
+| 📶 **Progression** | Barre par tour, avec une indication du nombre maximal de requêtes |
+| 🔁 **Changement de modèle** | En cas de limite, de panne, de délai dépassé ou de réponse inutilisable, le programme essaie automatiquement d’autres modèles (OpenRouter/Ollama). Il ne change pas si la clé est fausse. |
+| 🧠 **Cache** | Les propositions précédentes pour le même souhait sont vérifiées aussitôt pour une nouvelle somme cible, sans requête |
+| ✍️ **Complément** | Texte libre pour l’IA, p. ex. « uniquement des prénoms rares » |
+| 🕘 **Historique** | Les 50 dernières recherches, à reprendre ou à relancer |
 
 > [!TIP]
-> Small free models sometimes follow the requested answer format poorly. Try another model or more rounds.
+> Les petits modèles gratuits respectent parfois mal le format de réponse demandé. Essayez un autre modèle ou davantage de tours.
 
-## 🌐 Web version
+## 🌐 Version web
 
-Besides the desktop app there are two single-file web versions. Open them in any browser; nothing needs to be installed.
+En plus du programme de bureau, il existe deux versions web en un seul fichier. Elles fonctionnent dans n’importe quel navigateur, sans rien installer.
 
-| Feature | Desktop `primosophie.py` | Web `primosophie.html` | Web + AI `primosophie-ki.html` |
+| Fonction | Bureau `primosophie.py` | Web `primosophie.html` | Web + IA `primosophie-ki.html` |
 |---|:-:|:-:|:-:|
-| Calculate, number → words, names from lists, check lists, compare | ✅ | ✅ | ✅ |
-| Favorites, dark mode, letter systems | ✅ | ✅ | ✅ |
-| AI name search with cancel and model switch | ✅ | ❌ | ✅ |
-| Cache and history | ✅ | ❌ | ❌ |
-| CSV/TXT export | ✅ | ❌ (copy only) | ❌ (copy only) |
-| Key in the system keychain | ✅ | – | ❌ (browser storage, opt-in) |
+| Calculer, nombre → mots, prénoms depuis des listes, vérifier des listes, comparer | ✅ | ✅ | ✅ |
+| Favoris, mode sombre, systèmes de lettres | ✅ | ✅ | ✅ |
+| Recherche IA avec annulation et changement de modèle | ✅ | ❌ | ✅ |
+| Cache et historique | ✅ | ❌ | ❌ |
+| Export CSV/TXT | ✅ | ❌ (copie seulement) | ❌ (copie seulement) |
+| Clé dans le trousseau du système | ✅ | – | ❌ (stockage du navigateur, en option) |
 
 > [!NOTE]
-> **Web + AI:** open `primosophie-ki.html` locally by double-click. A hosted copy cannot call AI servers because the browser blocks it. For **Ollama**, start the service with `OLLAMA_ORIGINS=*`, otherwise the browser blocks the request. A saved API key lives unencrypted in the browser storage and only if you tick the box.
+> **Web + IA :** ouvrez `primosophie-ki.html` en local par double-clic. Une copie hébergée ne peut pas contacter de serveurs d’IA, car le navigateur le bloque. Pour **Ollama**, démarrez le service avec `OLLAMA_ORIGINS=*`, sinon le navigateur bloque la requête. Une clé API enregistrée est stockée non chiffrée dans le stockage du navigateur, et seulement si vous cochez la case.
 
-## 💾 Data & settings
+## 💾 Données et paramètres
 
-Desktop app: everything lives in your home folder (`~`) and is readable by your user only.
+Programme de bureau : tout se trouve dans votre dossier personnel (`~`) et n’est lisible que par votre utilisateur.
 
-| File | Content |
+| Fichier | Contenu |
 |---|---|
-| `.primosophie.json` | Provider, models, theme, font size, letter values, options |
-| `.primosophie_favoriten.json` | Favorites |
-| `.primosophie_verlauf.json` | Search history |
-| `.primosophie_cache.json` | Earlier AI suggestions per wish |
+| `.primosophie.json` | Fournisseur, modèles, thème, taille de police, valeurs des lettres, options |
+| `.primosophie_favoriten.json` | Favoris |
+| `.primosophie_verlauf.json` | Historique des recherches |
+| `.primosophie_cache.json` | Propositions IA précédentes par souhait |
 
-**Storing the API key:** with the checkbox ticked, the key goes into the **system keychain** if `keyring` is installed and a keychain is available. Otherwise it is written to `.primosophie.json`. Keys from environment variables are never stored, and unticking the box deletes the stored key.
+**Enregistrer la clé API :** avec la case cochée, la clé est placée dans le **trousseau du système** si `keyring` est installé et qu’un trousseau est disponible. Sinon, elle est écrite dans `.primosophie.json`. Les clés issues de variables d’environnement ne sont jamais enregistrées, et décocher la case supprime la clé enregistrée.
 
 > [!WARNING]
-> Without a keychain the key is stored **unencrypted** in the file. The label next to the checkbox shows which applies.
+> Sans trousseau, la clé est enregistrée **en clair** dans le fichier. Le libellé à côté de la case indique le cas qui s’applique.
 
 > [!NOTE]
-> **Privacy:** during an AI search, the wish, target sum, tolerance, extra text, an optionally entered **surname** and the names tried so far with their sums are sent to the chosen provider. With Ollama everything stays local; without AI search nothing is sent.
+> **Confidentialité :** lors d’une recherche IA, le souhait, la somme cible, la tolérance, le complément, un éventuel **nom de famille** saisi et les prénoms déjà essayés avec leurs sommes sont envoyés au fournisseur choisi. Avec Ollama, tout reste en local ; sans recherche IA, rien n’est envoyé.
 
-## 🩺 Troubleshooting
+## 🩺 Dépannage
 
 <details>
-<summary><b>"Keine Verbindung zur API" (no connection)</b></summary>
+<summary><b>« Keine Verbindung zur API » (pas de connexion)</b></summary>
 
-Check your internet connection. With Ollama the service must be running.
+Vérifiez la connexion Internet. Avec Ollama, le service doit tourner.
 </details>
 
 <details>
-<summary><b>Error 401 or 403</b></summary>
+<summary><b>Erreur 401 ou 403</b></summary>
 
-The key is wrong or has no permission for the model.
+La clé est fausse ou n’a pas l’autorisation d’utiliser le modèle.
 </details>
 
 <details>
-<summary><b>Error 429 (rate limit reached)</b></summary>
+<summary><b>Erreur 429 (limite atteinte)</b></summary>
 
-Common with `:free` models. Enable switching to another model on errors (and click "Modelle laden" first) or try again later.
+Fréquent avec les modèles `:free`. Activez le changement de modèle en cas d’erreur (et cliquez d’abord sur « Modelle laden ») ou réessayez plus tard.
 </details>
 
 <details>
-<summary><b>No hits</b></summary>
+<summary><b>Aucun résultat</b></summary>
 
-Try more rounds, a little tolerance or a broader wish. An extra hint in the "Zusatz" field can also help.
+Essayez plus de tours, un peu de tolérance ou un souhait plus large. Une indication dans le champ « Zusatz » peut aussi aider.
 </details>
 
 <details>
-<summary><b>Symbols (★, ▲▼) appear as boxes</b></summary>
+<summary><b>Les symboles (★, ▲▼) s’affichent comme des carrés</b></summary>
 
-Your system font lacks the character. This only affects the display, not the function.
+La police du système ne contient pas le caractère. Cela n’affecte que l’affichage, pas le fonctionnement.
 </details>
 
-## 📁 Files
+## 📁 Fichiers
 
 ```
-primosophie.py         the complete desktop app
-primosophie.html       web version (no AI search)
-primosophie-ki.html    web version with AI search (open locally)
-README.md              this guide (English)
+primosophie.py         le programme de bureau complet
+primosophie.html       version web (sans recherche IA)
+primosophie-ki.html    version web avec recherche IA (à ouvrir en local)
+README.md              English
 README.de.md           Deutsch
-README.fr.md           Français
+README.fr.md           ce guide (Français)
 README.es.md           Español
-docs/                  screenshots for the README
+docs/                  captures d’écran pour le README
 ```
 
 ---
